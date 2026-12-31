@@ -1,0 +1,17 @@
+{
+  "name": "Tanulási Tervező 2027",
+  "short_name": "Tervező",
+  "start_url": "/Planner/",
+  "scope": "/Planner/",
+  "display": "standalone",
+  "background_color": "#4a1521",
+  "theme_color": "#4a1521",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14111d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>Tervezőm</title>
+  <style>
+    :root {
+      --bg-a: #1a1226;
+      --bg-b: #100d18;
+      --bg-glow-1: rgba(186, 118, 168, 0.24);
+      --bg-glow-2: rgba(112, 92, 188, 0.20);
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --surface-strong: rgba(24, 18, 34, 0.94);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f6f1fa;
+      --text-sec: #c2b4ce;
+      --text-muted: #8c7e9a;
+      --accent: #dfa9c4;
+      --accent-2: #a98ee0;
+      --accent-soft: rgba(223, 169, 196, 0.16);
+      --accent-ink: #1a1020;
+      --good: #86c9a5;
+      --warn: #efc278;
+      --danger: #e88493;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --pill: 999px;
+      --sidebar-w: 252px;
+      --topbar-h: 60px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    }
+
+    [data-theme="ocean"] {
+      --bg-a: #0d1a24; --bg-b: #081118;
+      --bg-glow-1: rgba(74, 162, 196, 0.24); --bg-glow-2: rgba(66, 108, 178, 0.20);
+      --accent: #90d2e8; --accent-2: #75a3df; --accent-soft: rgba(144, 210, 232, 0.16);
+    }
+    [data-theme="forest"] {
+      --bg-a: #0f1c16; --bg-b: #0a130f;
+      --bg-glow-1: rgba(82, 152, 114, 0.24); --bg-glow-2: rgba(126, 158, 102, 0.18);
+      --accent: #9ed4b5; --accent-2: #86b898; --accent-soft: rgba(158, 212, 181, 0.16);
+    }
+    [data-theme="mist"] {
+      --bg-a: #1a1528; --bg-b: #100d1a;
+      --bg-glow-1: rgba(158, 132, 218, 0.25); --bg-glow-2: rgba(112, 92, 158, 0.22);
+      --accent: #c8b6f2; --accent-2: #9b88d8; --accent-soft: rgba(200, 182, 242, 0.16);
+    }
+    [data-theme="aurora"] {
+      --bg-a: #0d1720; --bg-b: #091016;
+      --bg-glow-1: rgba(64, 190, 172, 0.22); --bg-glow-2: rgba(144, 92, 196, 0.22);
+      --accent: #82e0cf; --accent-2: #bd97e8; --accent-soft: rgba(130, 224, 207, 0.16);
+    }
+    [data-theme="rose"] {
+      --bg-a: #22121b; --bg-b: #150b11;
+      --bg-glow-1: rgba(212, 106, 146, 0.25); --bg-glow-2: rgba(148, 74, 118, 0.22);
+      --accent: #f0adc6; --accent-2: #d489b4; --accent-soft: rgba(240, 173, 198, 0.16);
+    }
+    [data-theme="amber"] {
+      --bg-a: #1f1710; --bg-b: #140e0a;
+      --bg-glow-1: rgba(196, 134, 78, 0.24); --bg-glow-2: rgba(142, 94, 58, 0.20);
+      --accent: #edc496; --accent-2: #d49d6e; --accent-soft: rgba(237, 196, 150, 0.16);
+    }
+    [data-theme="slate"] {
+      --bg-a: #141820; --bg-b: #0c0f14;
+      --bg-glow-1: rgba(112, 132, 162, 0.20); --bg-glow-2: rgba(78, 92, 116, 0.18);
+      --accent: #c5d0e2; --accent-2: #94a4be; --accent-soft: rgba(197, 208, 226, 0.16);
+    }
+    [data-theme="graphite"] {
+      --bg-a: #161619; --bg-b: #0d0d0f;
+      --bg-glow-1: rgba(150, 150, 162, 0.14); --bg-glow-2: rgba(100, 100, 112, 0.14);
+      --accent: #d4d4dc; --accent-2: #a0a0ae; --accent-soft: rgba(212, 212, 220, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background-color: var(--bg-b);
+      background-image:
+        radial-gradient(circle at 14% 14%, var(--bg-glow-1), transparent 44%),
+        radial-gradient(circle at 86% 18%, var(--bg-glow-2), transparent 46%),
+        linear-gradient(150deg, var(--bg-a) 0%, var(--bg-b) 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; background: none; border: none; outline: none; }
+    button { cursor: pointer; }
+    svg { flex-shrink: 0; }
+    .serif { font-family: var(--serif); }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--text-muted); }
+    .sec { color: var(--text-sec); }
+    .xs { font-size: 0.72rem; }
+    .sm { font-size: 0.84rem; }
+
+    /* App Shell */
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+      padding: 18px 12px 14px; display: flex; flex-direction: column;
+      background: rgba(14, 10, 20, 0.62);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-right: 1px solid var(--border);
+      z-index: 45; transition: transform 0.24s ease;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 14px; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-ink); display: grid; place-items: center;
+    }
+    .brand-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    .nav-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 3px; }
+    .nav-group { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.12em; color: var(--text-muted); padding: 12px 10px 4px; text-transform: uppercase; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+      border-radius: var(--radius-sm); font-size: 0.83rem; color: var(--text-sec); text-align: left;
+      transition: background 0.14s, color 0.14s;
+    }
+    .nav-btn svg { width: 16px; height: 16px; opacity: 0.82; }
+    .nav-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--text); font-weight: 600; border: 1px solid rgba(255,255,255,0.08); }
+    .nav-btn.active svg { color: var(--accent); opacity: 1; }
+    .nav-badge { margin-left: auto; font-size: 0.68rem; padding: 1px 7px; border-radius: var(--pill); background: rgba(255,255,255,0.1); color: var(--text-sec); font-variant-numeric: tabular-nums; }
+    .nav-badge.live { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+    .main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; height: var(--topbar-h); padding: 0 22px;
+      display: flex; align-items: center; gap: 10px; z-index: 30;
+      background: rgba(14, 10, 20, 0.45);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .hamburger {
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      align-items: center; justify-content: center;
+    }
+    .search-wrap { position: relative; flex: 1; max-width: 440px; }
+    .search-box {
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--pill);
+    }
+    .search-box:focus-within { border-color: var(--accent); background: var(--surface-hover); }
+    .search-box input { flex: 1; font-size: 0.84rem; min-width: 0; }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .kbd { font-size: 0.66rem; color: var(--text-muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+    .search-dd {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: var(--surface-strong); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      max-height: 300px; overflow-y: auto; padding: 6px; display: none; z-index: 60;
+    }
+    .search-dd.open { display: block; }
+    .search-hit {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; text-align: left;
+    }
+    .search-hit:hover { background: var(--surface-hover); }
+    .search-tag { font-size: 0.66rem; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: var(--pill); white-space: nowrap; }
+
+    .top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .mini-top-timer {
+      display: none; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: var(--pill); background: var(--accent-soft); border: 1px solid var(--accent);
+      font-size: 0.78rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums;
+    }
+    .mini-top-timer.show { display: inline-flex; }
+    .content { padding: 22px 24px 96px; max-width: 1320px; width: 100%; margin: 0 auto; }
+
+    /* Layout & Cards */
+    .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .page-title { font-family: var(--serif); font-size: clamp(1.85rem, 3vw, 2.45rem); font-weight: 500; line-height: 1.08; }
+    .page-sub { font-size: 0.85rem; color: var(--text-sec); margin-top: 4px; }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 18px;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-family: var(--serif); font-size: 1.24rem; font-weight: 500; }
+    .eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text-muted); }
+    .kpi { font-family: var(--serif); font-size: 2.05rem; font-weight: 500; line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+    .grid { display: grid; gap: 14px; }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .g7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .flex { display: flex; }
+    .col { display: flex; flex-direction: column; }
+    .ai-c { align-items: center; }
+    .jc-b { justify-content: space-between; }
+    .jc-c { justify-content: center; }
+    .wrap { flex-wrap: wrap; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+
+    /* Controls */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--pill); font-size: 0.81rem; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      transition: background 0.14s, border-color 0.14s, transform 0.12s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-danger { color: var(--danger); border-color: rgba(232, 132, 147, 0.35); }
+    .btn-sm { padding: 5px 10px; font-size: 0.74rem; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: var(--pill);
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--text-sec);
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+      border-radius: var(--pill); font-size: 0.76rem; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .pill:hover { color: var(--text); background: var(--surface-hover); }
+    .pill.active { background: var(--accent-soft); color: var(--text); border-color: var(--accent); font-weight: 600; }
+
+    .input, .select, .textarea {
+      width: 100%; background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 12px; font-size: 0.84rem; color: var(--text);
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .select option { background: #1a1422; color: #f6f1fa; }
+    .textarea { resize: vertical; min-height: 80px; line-height: 1.45; }
+
+    .row {
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+      border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid transparent;
+    }
+    .row:hover { background: var(--surface-hover); border-color: var(--border); }
+    .row.done .row-title { text-decoration: line-through; opacity: 0.5; }
+    .row-title { flex: 1; font-size: 0.84rem; min-width: 0; }
+    .check {
+      width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border-strong);
+      display: grid; place-items: center; flex-shrink: 0; font-size: 0.72rem;
+    }
+    .check.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .del { opacity: 0.5; padding: 3px 6px; border-radius: 6px; font-size: 0.8rem; }
+    .del:hover { opacity: 1; color: var(--danger); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .empty { font-size: 0.82rem; color: var(--text-muted); padding: 12px 4px; text-align: center; }
+
+    .progress-track { width: 100%; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
+
+    /* Hero & Shortcut Tiles */
+    .hero { text-align: center; padding: 32px 18px; }
+    .hero-clock { font-family: var(--serif); font-size: clamp(3.1rem, 8vw, 5.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .hero-greet { font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-style: italic; color: var(--accent); margin-top: 6px; }
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 11px; }
+    .tile { padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; text-align: left; }
+    .tile:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .tile-ic { width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+
+    /* Calendars */
+    .cal-scroll { overflow-x: auto; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 6px; }
+    .cal-head { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); text-align: center; padding: 4px 0 6px; }
+    .cal-cell {
+      min-height: 86px; padding: 7px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+    }
+    .cal-cell:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .cal-cell.today { border-color: var(--accent); }
+    .cal-cell.other { opacity: 0.22; pointer-events: none; }
+    .cal-num { font-size: 0.76rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .cal-chip { font-size: 0.65rem; padding: 2px 6px; border-radius: 5px; background: var(--accent-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Habits & Challenge */
+    .h-day {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+      font-size: 0.68rem; color: var(--text-muted); display: grid; place-items: center;
+    }
+    .h-day.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+    .stamp {
+      aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--border-strong);
+      background: rgba(255,255,255,0.03); display: grid; place-items: center;
+      font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--text-sec);
+    }
+    .stamp.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
+
+    /* Pixelnapló */
+    .px-wrap { overflow-x: auto; padding-bottom: 6px; }
+    .px-grid { display: grid; grid-template-columns: 30px repeat(12, minmax(26px, 1fr)); gap: 4px; min-width: 440px; }
+    .px-head { font-size: 0.65rem; font-weight: 700; text-align: center; color: var(--text-muted); padding: 3px 0; text-transform: uppercase; }
+    .px-d { font-size: 0.66rem; color: var(--text-muted); display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+    .px-cell { height: 20px; border-radius: 5px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; }
+    .px-cell:hover { transform: scale(1.16); border-color: #fff; }
+    .px-cell.inv { background: transparent; border-color: transparent; pointer-events: none; }
+    .px-cell.today { box-shadow: 0 0 0 2px var(--accent); }
+
+    /* Study Timer */
+    .ring-wrap { position: relative; width: 248px; height: 248px; margin: 8px auto 16px; display: grid; place-items: center; }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .timer-num { font-family: var(--serif); font-size: 3.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+
+    /* Floating mini player */
+    .mini-bar {
+      position: fixed; bottom: 16px; right: 16px; z-index: 80;
+      display: none; align-items: center; gap: 10px; padding: 9px 14px;
+      border-radius: var(--pill); background: var(--surface-strong);
+      border: 1px solid var(--accent); box-shadow: var(--shadow);
+    }
+    .mini-bar.open { display: flex; }
+
+    /* Bar chart */
+    .bar-chart { display: flex; align-items: flex-end; gap: 3px; height: 146px; padding-top: 12px; overflow-x: auto; }
+    .bar-col { flex: 1; min-width: 8px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+    .bar-fill { width: 100%; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--accent), var(--accent-2)); min-height: 2px; }
+
+    /* Themes */
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .theme-card { border-radius: 12px; border: 2px solid var(--border); overflow: hidden; text-align: left; }
+    .theme-card.active { border-color: var(--accent); }
+    .theme-sw { height: 50px; }
+    .theme-lbl { padding: 7px 9px; font-size: 0.77rem; background: var(--surface); }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(7,4,12,0.72);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 490px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface-strong); border: 1px solid var(--border-strong);
+      border-radius: 20px; box-shadow: var(--shadow); padding: 20px;
+    }
+    .fg { margin-bottom: 12px; }
+    .fl { display: block; font-size: 0.75rem; color: var(--text-sec); margin-bottom: 4px; }
+    .toasts { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 120; pointer-events: none; }
+    .toast { padding: 8px 16px; border-radius: var(--pill); background: var(--surface-strong); border: 1px solid var(--accent); font-size: 0.8rem; box-shadow: var(--shadow); }
+    .drawer-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.56); z-index: 40; }
+    .drawer-bg.open { display: block; }
+
+    @media (max-width: 1120px) {
+      .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g7 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .hamburger { display: flex; }
+      .topbar { padding: 0 12px; }
+      .kbd { display: none; }
+      .content { padding: 16px 12px 96px; }
+      .g2, .g3, .g4, .g7 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="drawer-bg" id="drawerBg" onclick="toggleDrawer(false)"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </div>
+      <span class="brand-name">Tervezőm</span>
+    </div>
+    <nav class="nav-scroll" id="sidebarNav"></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleDrawer(true)" aria-label="Menü megnyitása">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="globalSearch" type="text" placeholder="Keresés mindenben..." autocomplete="off" />
+          <span class="kbd">Ctrl+K</span>
+        </div>
+        <div class="search-dd" id="searchDd"></div>
+      </div>
+      <div class="top-right">
+        <button class="mini-top-timer" id="topTimerBadge" onclick="navigate('studyTimer')"></button>
+        <button class="btn btn-primary btn-sm" onclick="openQuickAdd()">+ Gyors hozzáadás</button>
+      </div>
+    </header>
+    <main class="content" id="viewRoot"></main>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<div class="mini-bar" id="miniBar">
+  <div style="cursor:pointer" onclick="navigate('studyTimer')">
+    <div class="xs muted" id="miniSub">Tanulás</div>
+    <div class="serif tnum" id="miniTime" style="font-size:1.2rem;line-height:1">25:00</div>
+  </div>
+  <button class="icon-btn" style="width:30px;height:30px" id="miniToggle" onclick="stToggle()">▶</button>
+  <button class="btn btn-sm btn-primary" onclick="stLog()">Mentés</button>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================================
+     SAFE STORAGE (try/catch + in-memory fallback)
+  ========================================================================= */
+  var STORAGE_KEY = 'tervezom_clean_v4';
+  var memBackup = null;
+  var safeStorage = {
+    get: function(k) {
+      try { return window.localStorage.getItem(k); } catch (e) { return memBackup; }
+    },
+    set: function(k, v) {
+      memBackup = v;
+      try { window.localStorage.setItem(k, v); } catch (e) {}
+    }
+  };
+
+  /* =========================================================================
+     CONSTANTS & HELPERS
+  ========================================================================= */
+  var MONTHS = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+  var MONTHS_S = ['Jan','Feb','Már','Ápr','Máj','Jún','Júl','Aug','Szep','Okt','Nov','Dec'];
+  var DAYS = ['Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szombat','Vasárnap'];
+  var DAYS_S = ['H','K','Sze','Cs','P','Szo','V'];
+  var PALETTE = ['#dfa9c4','#a98ee0','#86c9a5','#efc278','#90d2e8','#e88493','#c5d0e2'];
+  var THEMES = [
+    { id: 'plum', name: 'Éjfél szilva', bg: 'linear-gradient(135deg,#1a1226,#523154,#100d18)' },
+    { id: 'ocean', name: 'Mélyóceán', bg: 'linear-gradient(135deg,#0d1a24,#285d75,#081118)' },
+    { id: 'forest', name: 'Erdő', bg: 'linear-gradient(135deg,#0f1c16,#2f5642,#0a130f)' },
+    { id: 'mist', name: 'Ködös lila', bg: 'linear-gradient(135deg,#1a1528,#4e3f78,#100d1a)' },
+    { id: 'aurora', name: 'Aurora', bg: 'linear-gradient(135deg,#0d1720,#2e726a,#5b3675)' },
+    { id: 'rose', name: 'Rózsaszín alkony', bg: 'linear-gradient(135deg,#22121b,#733852,#150b11)' },
+    { id: 'amber', name: 'Borostyán', bg: 'linear-gradient(135deg,#1f1710,#6e4a2b,#140e0a)' },
+    { id: 'slate', name: 'Minimál pala', bg: 'linear-gradient(135deg,#141820,#343f52,#0c0f14)' },
+    { id: 'graphite', name: 'Grafit', bg: 'linear-gradient(135deg,#161619,#3a3a42,#0d0d0f)' }
+  ];
+
+  var ICONS = {
+    overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+    today: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>',
+    tasks: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    week: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    month: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/>',
+    blocks: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    agenda: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    studyTimer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+    studyCal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M7 14h4v4H7z"/>',
+    habits: '<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+    challenge: '<path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+    goals: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    pixels: '<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="4" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="4" height="5" rx="1"/>',
+    body: '<path d="M20.4 4.6a5.5 5.5 0 0 0-7.8 0L12 5.2l-.6-.6a5.5 5.5 0 0 0-7.8 7.8l.6.6L12 21l7.8-7.8.6-.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+    workouts: '<path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1m14 18 4-4M2 6l4-4"/>',
+    glow: '<path d="m12 3-1.9 5.8L4 12l6.1 3.2L12 21l1.9-5.8L20 12l-6.1-3.2Z"/>',
+    travel: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/>'
+  };
+
+  function getNowISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function shiftISO(base, delta) {
+    var p = base.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + delta);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function uid(p) { return (p || 'id') + '_' + Math.random().toString(36).slice(2, 9); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+      return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m];
+    });
+  }
+  function fmtDur(mins) {
+    var m = Math.max(0, Math.round(Number(mins) || 0));
+    var h = Math.floor(m / 60), r = m % 60;
+    if (h === 0) return r + 'p';
+    if (r === 0) return h + 'ó';
+    return h + 'ó ' + r + 'p';
+  }
+  function fmtSec(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  var TODAY = getNowISO();
+  var CUR_YEAR = new Date().getFullYear();
+
+  /* =========================================================================
+     COMPLETELY EMPTY INITIAL STATE (0 dummy data anywhere)
+  ========================================================================= */
+  function emptyState() {
+    return {
+      settings: {
+        theme: 'plum',
+        name: '',
+        dailyStudyGoal: 120,
+        dailyWaterGoal: 8,
+        dailyStepGoal: 8000
+      },
+      top3: ['', '', ''],
+      top3Done: [false, false, false],
+      lists: [],           // [{id, name}]
+      tasks: [],           // [{id, title, listId, due, done}]
+      events: [],          // [{id, date, title, note}]
+      specialDates: [],    // [{id, date, title}]
+      timeBlocks: [],      // [{id, day, start, end, title, color}]
+      dailyNotes: {},      // { 'YYYY-MM-DD': 'text' }
+      weekNotes: {},       // { 'YYYY-MM-DD(monday)': 'text' }
+      studySubjects: [],   // [{id, name, color}]
+      studyLogs: [],       // [{id, date, subjectId, minutes, note}]
+      habits: [],          // [{id, name, color, target, checks: {'YYYY-MM-DD': true}}]
+      challenge: null,     // {name, days, start, items:[{id,text,done}], doneDays:[]}
+      goals: [],           // [{id, title, cat, progress, note, milestones:[{id,text,done}]}]
+      moods: [
+        { id: 'm1', label: 'Nagyon jó', color: '#f2c078' },
+        { id: 'm2', label: 'Jó', color: '#dfa9c4' },
+        { id: 'm3', label: 'Semleges', color: '#a98ee0' },
+        { id: 'm4', label: 'Fáradt', color: '#7b91b0' },
+        { id: 'm5', label: 'Rossz', color: '#d46a7d' }
+      ],
+      pixels: {},          // { 'YYYY-MM-DD': { moodId, note } }
+      body: {},            // { 'YYYY-MM-DD': { bed, wake, sleepH, steps, water, energy } }
+      workouts: [],        // [{id, date, name, minutes, detail, note}]
+      routines: [],        // [{id, name, days:[false x7]}]
+      trips: []            // [{id, dest, start, end, budget, days, pack:[{id,text,done}], notes}]
+    };
+  }
+
+  function loadState() {
+    var base = emptyState();
+    try {
+      var raw = safeStorage.get(STORAGE_KEY);
+      if (!raw) return base;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== 'object') return base;
+      return Object.assign(base, p, {
+        settings: Object.assign(base.settings, p.settings || {})
+      });
+    } catch (e) {
+      return base;
+    }
+  }
+
+  var state = loadState();
+
+  function save(msg) {
+    try {
+      safeStorage.set(STORAGE_KEY, JSON.stringify(state));
+      if (msg) toast(msg);
+    } catch (e) {}
+  }
+
+  function toast(text) {
+    var wrap = document.getElementById('toasts');
+    if (!wrap) return;
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = text;
+    wrap.appendChild(el);
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 2300);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.settings.theme || 'plum');
+  }
+
+  /* =========================================================================
+     UI RUNTIME STATE
+  ========================================================================= */
+  var currentView = 'overview';
+  var weekOffset = 0;
+  var calY = CUR_YEAR, calM = new Date().getMonth();
+  var scY = CUR_YEAR, scM = new Date().getMonth();
+  var pxY = CUR_YEAR, pxTab = 'mood';
+  var bodyDate = TODAY;
+  var agendaFilter = 'all';
+
+  // Study timer state
+  var stMode = 'pomodoro', stPhase = 'focus', stFocusMin = 25, stShortMin = 5, stCustomMin = 45;
+  var stRemain = 25 * 60, stElapsed = 0, stRunning = false, stInt = null;
+  var stSubId = '', stNote = '';
+  var stNoise = 'none', stVol = 0.25, audioCtx = null, noiseNode = null, noiseGain = null;
+
+  // Workout stopwatch
+  var woSec = 0, woInt = null;
+
+  function getSub(id) {
+    if (!id) return null;
+    for (var i = 0; i < state.studySubjects.length; i++) {
+      if (state.studySubjects[i].id === id) return state.studySubjects[i];
+    }
+    return null;
+  }
+
+  function findOrCreateSubject(name) {
+    var clean = String(name || '').trim();
+    if (!clean) return '';
+    var low = clean.toLowerCase();
+    for (var i = 0; i < state.studySubjects.length; i++) {
+      if (state.studySubjects[i].name.toLowerCase() === low) return state.studySubjects[i].id;
+    }
+    var id = uid('sub');
+    var color = PALETTE[state.studySubjects.length % PALETTE.length];
+    state.studySubjects.push({ id: id, name: clean.charAt(0).toUpperCase() + clean.slice(1), color: color });
+    return id;
+  }
+
+  /* =========================================================================
+     SMART HUNGARIAN NATURAL-LANGUAGE STUDY PARSER
+  ========================================================================= */
+  function parseHuStudy(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return null;
+    var low = s.toLowerCase();
+    var rest = low;
+
+    // 1. Date parsing
+    var now = new Date();
+    var dow = (now.getDay() + 6) % 7;
+    var date = TODAY;
+
+    // Explicit month + day e.g. "január 5." or "feb 12"
+    var monthRe = new RegExp('\\b(' + MONTHS.join('|') + '|' + MONTHS_S.map(function(x){return x.toLowerCase();}).join('|') + ')\\s+(\\d{1,2})\\.?');
+    var mm = low.match(monthRe);
+    if (mm) {
+      var mIdx = -1;
+      for (var mi = 0; mi < 12; mi++) {
+        if (MONTHS[mi] === mm[1] || MONTHS_S[mi].toLowerCase() === mm[1]) { mIdx = mi; break; }
+      }
+      if (mIdx >= 0) {
+        date = scY + '-' + String(mIdx + 1).padStart(2, '0') + '-' + String(Number(mm[2])).padStart(2, '0');
+        rest = rest.replace(mm[0], ' ');
+      }
+    } else if (/\btegnap\b/.test(low)) { date = shiftISO(TODAY, -1); rest = rest.replace(/\btegnap\b/, ' '); }
+    else if (/\bholnap\b/.test(low)) { date = shiftISO(TODAY, 1); rest = rest.replace(/\bholnap\b/, ' '); }
+    else if (/\bma\b/.test(low)) { date = TODAY; rest = rest.replace(/\bma\b/, ' '); }
+    else {
+      var dayMap = [
+        { re: /\bhétfőn?\b/, d: 0 },
+        { re: /\bkedden?\b/, d: 1 },
+        { re: /\bszerdán?\b/, d: 2 },
+        { re: /\bcsütörtökön?\b/, d: 3 },
+        { re: /\bpénteken?\b/, d: 4 },
+        { re: /\bszombaton?\b/, d: 5 },
+        { re: /\bvasárnap\b/, d: 6 }
+      ];
+      for (var i = 0; i < dayMap.length; i++) {
+        if (dayMap[i].re.test(low)) {
+          date = shiftISO(TODAY, dayMap[i].d - dow);
+          rest = rest.replace(dayMap[i].re, ' ');
+          break;
+        }
+      }
+    }
+
+    // 2. Duration parsing
+    var mins = 0;
+    var patterns = [
+      { re: /háromnegyed\s*óra?/, fn: function() { return 45; } },
+      { re: /másfél\s*óra?/, fn: function() { return 90; } },
+      { re: /\bmásfél\b/, fn: function() { return 90; } },
+      { re: /negyed\s*óra?/, fn: function() { return 15; } },
+      { re: /fél\s*óra?/, fn: function() { return 30; } },
+      { re: /\bfél\b/, fn: function() { return 30; } }
+    ];
+    for (var pi = 0; pi < patterns.length; pi++) {
+      var pm = rest.match(patterns[pi].re);
+      if (pm) { mins = patterns[pi].fn(); rest = rest.replace(pm[0], ' '); break; }
+    }
+    if (!mins) {
+      var cm = rest.match(/\b(\d{1,2}):(\d{1,2})\b/);
+      if (cm) { mins = Number(cm[1]) * 60 + Number(cm[2]); rest = rest.replace(cm[0], ' '); }
+    }
+    if (!mins) {
+      var hm = rest.match(/\b(\d+(?:[.,]\d+)?)\s*(?:óra|órát|ó|h)\s*(?:(\d+)\s*(?:perc|percet|p|m)?)?/);
+      if (hm) {
+        mins = Math.round(parseFloat(hm[1].replace(',', '.')) * 60 + (parseInt(hm[2] || '0', 10) || 0));
+        rest = rest.replace(hm[0], ' ');
+      }
+    }
+    if (!mins) {
+      var po = rest.match(/\b(\d+)\s*(?:perc|percet|p|m)\b/);
+      if (po) { mins = parseInt(po[1], 10); rest = rest.replace(po[0], ' '); }
+    }
+    if (!mins) {
+      var words = { egy: 1, kettő: 2, két: 2, három: 3, négy: 4, öt: 5, hat: 6 };
+      Object.keys(words).forEach(function(w) {
+        var wr = new RegExp('\\b' + w + '\\s*(?:óra|órát)?\\b');
+        var wm = rest.match(wr);
+        if (!mins && wm) { mins = words[w] * 60; rest = rest.replace(wm[0], ' '); }
+      });
+    }
+    if (!mins) {
+      var bm = rest.match(/\b(\d+(?:[.,]\d+)?)\b/);
+      if (bm) {
+        var v = parseFloat(bm[1].replace(',', '.'));
+        if (!isNaN(v) && v > 0) {
+          mins = v <= 10 ? Math.round(v * 60) : Math.round(v);
+          rest = rest.replace(bm[0], ' ');
+        }
+      }
+    }
+    if (!mins) return null;
+
+    // 3. Remaining text -> subject (optional)
+    var subName = rest.replace(/[,.;:!?]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return { date: date, minutes: mins, subjectName: subName, note: s };
+  }
+
+  /* =========================================================================
+     WEB AUDIO API (Chime & Noise Generator — 100% offline)
+  ========================================================================= */
+  function playChime() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.16);
+      g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.15, audioCtx.currentTime + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.95);
+    } catch (e) {}
+  }
+
+  window.setNoise = function(kind) {
+    stNoise = kind;
+    try {
+      if (noiseNode) { noiseNode.stop(); noiseNode = null; }
+      if (kind !== 'none') {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        var len = audioCtx.sampleRate * 2;
+        var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        var data = buf.getChannelData(0), last = 0;
+        for (var i = 0; i < len; i++) {
+          var w = Math.random() * 2 - 1;
+          if (kind === 'white') data[i] = w * 0.2;
+          else if (kind === 'rain') { data[i] = (last + 0.06 * w) / 1.06; last = data[i]; data[i] *= 1.4; }
+          else { data[i] = (last + 0.02 * w) / 1.02; last = data[i]; data[i] *= 2.8; }
+        }
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        var g = audioCtx.createGain(); g.gain.value = stVol * 0.35;
+        src.connect(g); g.connect(audioCtx.destination); src.start();
+        noiseNode = src; noiseGain = g;
+      }
+    } catch (e) {}
+    if (currentView === 'studyTimer') render();
+  };
+  window.setNoiseVol = function(v) {
+    stVol = Number(v);
+    if (noiseGain) noiseGain.gain.value = stVol * 0.35;
+  };
+
+  /* =========================================================================
+     TIMER ENGINE
+  ========================================================================= */
+  function updateMini() {
+    var active = stRunning || stElapsed > 0;
+    var bar = document.getElementById('miniBar');
+    var topB = document.getElementById('topTimerBadge');
+    var timeStr = fmtSec(stMode === 'stopwatch' ? stElapsed : stRemain);
+    if (topB) {
+      topB.classList.toggle('show', active);
+      topB.textContent = (stRunning ? '● ' : '❚❚ ') + timeStr;
+    }
+    if (bar) {
+      bar.classList.toggle('open', active && currentView !== 'studyTimer');
+      var s = getSub(stSubId);
+      document.getElementById('miniSub').textContent = (s ? s.name : 'Tanulás') + (stRunning ? ' · Fut' : ' · Szünet');
+      document.getElementById('miniTime').textContent = timeStr;
+      document.getElementById('miniToggle').textContent = stRunning ? '⏸' : '▶';
+    }
+  }
+
+  function stTick() {
+    if (!stRunning) return;
+    if (stMode === 'stopwatch') { stElapsed++; }
+    else {
+      stRemain--; stElapsed++;
+      if (stRemain <= 0) {
+        playChime();
+        if (stMode === 'pomodoro' && stPhase === 'focus') {
+          state.studyLogs.unshift({ id: uid('sl'), date: TODAY, subjectId: stSubId, minutes: stFocusMin, note: stNote || 'Pomodoro' });
+          save('Kész! +' + stFocusMin + 'p mentve a Tanulási naptárba');
+          stPhase = 'short'; stRemain = stShortMin * 60;
+        } else if (stMode === 'countdown') {
+          state.studyLogs.unshift({ id: uid('sl'), date: TODAY, subjectId: stSubId, minutes: stCustomMin, note: stNote || 'Visszaszámláló' });
+          save('Kész! +' + stCustomMin + 'p mentve');
+          stRemain = stCustomMin * 60;
+        } else {
+          stPhase = 'focus'; stRemain = stFocusMin * 60;
+        }
+        stRunning = false; clearInterval(stInt); stInt = null; stElapsed = 0;
+        renderSidebar(); render(); updateMini();
+        return;
+      }
+    }
+    var ro = document.getElementById('stReadout');
+    if (ro) ro.textContent = fmtSec(stMode === 'stopwatch' ? stElapsed : stRemain);
+    var ring = document.getElementById('stRing');
+    if (ring && stMode !== 'stopwatch') {
+      var tot = (stMode === 'pomodoro' ? (stPhase === 'focus' ? stFocusMin : stShortMin) : stCustomMin) * 60;
+      var c = 2 * Math.PI * 106;
+      ring.setAttribute('stroke-dashoffset', String(c * (1 - stRemain / Math.max(1, tot))));
+    }
+    updateMini();
+  }
+
+  window.stToggle = function() {
+    stRunning = !stRunning;
+    if (stRunning) { if (!stInt) stInt = setInterval(stTick, 1000); }
+    else { clearInterval(stInt); stInt = null; }
+    renderSidebar(); if (currentView === 'studyTimer') render(); updateMini();
+  };
+  window.stReset = function() {
+    stRunning = false; clearInterval(stInt); stInt = null; stElapsed = 0;
+    stRemain = stMode === 'pomodoro' ? (stPhase === 'focus' ? stFocusMin : stShortMin) * 60 : (stMode === 'countdown' ? stCustomMin * 60 : 0);
+    renderSidebar(); if (currentView === 'studyTimer') render(); updateMini();
+  };
+  window.stLog = function() {
+    var m = Math.max(1, Math.round(stElapsed / 60));
+    state.studyLogs.unshift({ id: uid('sl'), date: TODAY, subjectId: stSubId, minutes: m, note: stNote || 'Időzítő' });
+    stReset(); save('Rögzítve: ' + fmtDur(m)); render();
+  };
+
+  /* =========================================================================
+     NAV, MODAL & GLOBAL SEARCH
+  ========================================================================= */
+  var NAV = [
+    { label: '', items: [{ id: 'overview', name: 'Áttekintés', icon: 'overview' }] },
+    { label: 'TERVEZÉS', items: [
+      { id: 'today', name: 'Ma', icon: 'today' },
+      { id: 'tasks', name: 'Feladatok', icon: 'tasks' },
+      { id: 'week', name: 'Hét', icon: 'week' },
+      { id: 'month', name: 'Hónap', icon: 'month' },
+      { id: 'blocks', name: 'Időblokkok', icon: 'blocks' },
+      { id: 'agenda', name: 'Napirend', icon: 'agenda' }
+    ]},
+    { label: 'TANULÁS', items: [
+      { id: 'studyTimer', name: 'Tanulási időzítő', icon: 'studyTimer' },
+      { id: 'studyCal', name: 'Tanulási naptár', icon: 'studyCal' }
+    ]},
+    { label: 'FEJLŐDÉS', items: [
+      { id: 'habits', name: 'Szokások', icon: 'habits' },
+      { id: 'challenge', name: 'Kihívás', icon: 'challenge' },
+      { id: 'goals', name: CUR_YEAR + '-es célok', icon: 'goals' },
+      { id: 'pixels', name: 'Pixelnapló', icon: 'pixels' }
+    ]},
+    { label: 'ÉLET', items: [
+      { id: 'body', name: 'Test & Egészség', icon: 'body' },
+      { id: 'workouts', name: 'Edzések', icon: 'workouts' },
+      { id: 'glow', name: 'Szépség / Rutin', icon: 'glow' },
+      { id: 'travel', name: 'Utazás', icon: 'travel' }
+    ]},
+    { label: 'BEÁLLÍTÁSOK', items: [
+      { id: 'settings', name: 'Beállítások', icon: 'settings' }
+    ]}
+  ];
+
+  window.toggleDrawer = function(open) {
+    document.getElementById('sidebar').classList.toggle('open', open);
+    document.getElementById('drawerBg').classList.toggle('open', open);
+  };
+  window.navigate = function(v) {
+    currentView = v; toggleDrawer(false); renderSidebar(); render(); updateMini();
+  };
+
+  function renderSidebar() {
+    var openTasks = state.tasks.filter(function(t) { return !t.done; }).length;
+    var html = '';
+    NAV.forEach(function(g) {
+      if (g.label) html += '<div class="nav-group">' + g.label + '</div>';
+      g.items.forEach(function(it) {
+        var b = '';
+        if (it.id === 'tasks' && openTasks > 0) b = '<span class="nav-badge">' + openTasks + '</span>';
+        if (it.id === 'studyTimer' && stRunning) b = '<span class="nav-badge live">●</span>';
+        html += '<button class="nav-btn' + (currentView === it.id ? ' active' : '') + '" onclick="navigate(\'' + it.id + '\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[it.icon] + '</svg><span>' + it.name + '</span>' + b + '</button>';
+      });
+    });
+    document.getElementById('sidebarNav').innerHTML = html;
+  }
+
+  function openModal(html) {
+    document.getElementById('modalBox').innerHTML = html;
+    document.getElementById('modalBg').classList.add('open');
+  }
+  window.closeModal = function() { document.getElementById('modalBg').classList.remove('open'); };
+
+  window.openQuickAdd = function() {
+    openModal(
+      '<div class="card-head"><h3 class="card-title">Gyors hozzáadás</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>' +
+      '<div class="fg"><label class="fl">Mit szeretnél hozzáadni?</label><input class="input" id="qaText" placeholder="pl. kedden másfél óra matek, vagy bevásárlás" autofocus onkeydown="if(event.key===\'Enter\') submitQA()"></div>' +
+      '<div class="fg"><label class="fl">Típus</label><select class="select" id="qaType"><option value="smart">Okos felismerés (tanulás / feladat)</option><option value="task">Feladat</option><option value="event">Esemény (ma)</option><option value="study">Tanulás (okos elemzés)</option></select></div>' +
+      '<button class="btn btn-primary" style="width:100%" onclick="submitQA()">Mentés</button>'
+    );
+  };
+  window.submitQA = function() {
+    var txt = (document.getElementById('qaText').value || '').trim();
+    var tp = document.getElementById('qaType').value;
+    if (!txt) return;
+    if (tp === 'smart' || tp === 'study') {
+      var p = parseHuStudy(txt);
+      if (p) {
+        var sid = p.subjectName ? findOrCreateSubject(p.subjectName) : '';
+        state.studyLogs.unshift({ id: uid('sl'), date: p.date, subjectId: sid, minutes: p.minutes, note: p.note });
+        save('Tanulás rögzítve: ' + fmtDur(p.minutes) + (p.subjectName ? ' (' + p.subjectName + ')' : ''));
+      } else if (tp === 'smart') {
+        state.tasks.unshift({ id: uid('tk'), title: txt, listId: '', due: TODAY, done: false });
+        save('Feladat hozzáadva');
+      } else {
+        toast('Adj meg időtartamot (pl. másfél óra, 45p)');
+        return;
+      }
+    } else if (tp === 'task') {
+      state.tasks.unshift({ id: uid('tk'), title: txt, listId: '', due: TODAY, done: false });
+      save('Feladat hozzáadva');
+    } else {
+      state.events.push({ id: uid('ev'), date: TODAY, title: txt, note: '' });
+      save('Esemény hozzáadva');
+    }
+    closeModal(); renderSidebar(); render();
+  };
+
+  var gs = document.getElementById('globalSearch'), gdd = document.getElementById('searchDd');
+  gs.addEventListener('input', function() {
+    var q = gs.value.trim().toLowerCase();
+    if (!q) { gdd.classList.remove('open'); return; }
+    var hits = [];
+    state.tasks.forEach(function(t) { if (t.title.toLowerCase().indexOf(q) !== -1) hits.push({ t: t.title, c: 'Feladat', v: 'tasks' }); });
+    state.events.forEach(function(e) { if (e.title.toLowerCase().indexOf(q) !== -1) hits.push({ t: e.title, c: 'Esemény', v: 'agenda' }); });
+    state.studyLogs.forEach(function(l) {
+      var s = getSub(l.subjectId), lbl = (s ? s.name + ' · ' : '') + fmtDur(l.minutes) + (l.note ? ' — ' + l.note : '');
+      if (lbl.toLowerCase().indexOf(q) !== -1) hits.push({ t: lbl, c: 'Tanulás', v: 'studyCal' });
+    });
+    state.habits.forEach(function(h) { if (h.name.toLowerCase().indexOf(q) !== -1) hits.push({ t: h.name, c: 'Szokás', v: 'habits' }); });
+    state.goals.forEach(function(g) { if (g.title.toLowerCase().indexOf(q) !== -1) hits.push({ t: g.title, c: 'Cél', v: 'goals' }); });
+    state.workouts.forEach(function(w) { if (w.name.toLowerCase().indexOf(q) !== -1) hits.push({ t: w.name, c: 'Edzés', v: 'workouts' }); });
+    state.trips.forEach(function(tr) { if (tr.dest.toLowerCase().indexOf(q) !== -1) hits.push({ t: tr.dest, c: 'Utazás', v: 'travel' }); });
+    Object.keys(state.pixels).forEach(function(d) {
+      var n = (state.pixels[d] && state.pixels[d].note) || '';
+      if (n.toLowerCase().indexOf(q) !== -1) hits.push({ t: d + ': ' + n, c: 'Napló', v: 'pixels' });
+    });
+    gdd.innerHTML = hits.length ? hits.slice(0, 12).map(function(h) {
+      return '<button class="search-hit" onclick="navigate(\'' + h.v + '\');gs.value=\'\';gdd.classList.remove(\'open\')"><span>' + esc(h.t) + '</span><span class="search-tag">' + h.c + '</span></button>';
+    }).join('') : '<div class="empty">Nincs találat</div>';
+    gdd.classList.add('open');
+  });
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); gs.focus(); }
+    if (e.key === 'Escape') { closeModal(); gdd.classList.remove('open'); }
+  });
+
+  /* =========================================================================
+     VIEWS
+  ========================================================================= */
+  function viewOverview() {
+    var openT = state.tasks.filter(function(t) { return !t.done; }).length;
+    var todayT = state.tasks.filter(function(t) { return !t.done && t.due === TODAY; }).length;
+    var mPref = TODAY.slice(0, 7);
+    var mStudy = state.studyLogs.filter(function(l) { return l.date.indexOf(mPref) === 0; }).reduce(function(s, l) { return s + l.minutes; }, 0);
+    var habToday = state.habits.filter(function(h) { return h.checks && h.checks[TODAY]; }).length;
+    var now = new Date(), hr = now.getHours();
+    var greet = hr < 11 ? 'Jó reggelt' : (hr < 18 ? 'Szép napot' : 'Szép estét');
+    var nm = (state.settings.name || '').trim();
+    var greetLine = nm ? greet + ', ' + esc(nm) + '!' : 'Szia! ' + greet + '!';
+    var clockStr = String(hr).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+    var tiles = [
+      { id: 'today', name: 'Ma', ic: 'today' },
+      { id: 'tasks', name: 'Feladatok', ic: 'tasks' },
+      { id: 'week', name: 'Hét', ic: 'week' },
+      { id: 'month', name: 'Hónap', ic: 'month' },
+      { id: 'blocks', name: 'Időblokkok', ic: 'blocks' },
+      { id: 'agenda', name: 'Napirend', ic: 'agenda' },
+      { id: 'studyTimer', name: 'Tanulási időzítő', ic: 'studyTimer' },
+      { id: 'studyCal', name: 'Tanulási naptár', ic: 'studyCal' },
+      { id: 'habits', name: 'Szokások', ic: 'habits' },
+      { id: 'challenge', name: 'Kihívás', ic: 'challenge' },
+      { id: 'goals', name: CUR_YEAR + '-es célok', ic: 'goals' },
+      { id: 'pixels', name: 'Pixelnapló', ic: 'pixels' },
+      { id: 'body', name: 'Test & Egészség', ic: 'body' },
+      { id: 'workouts', name: 'Edzések', ic: 'workouts' },
+      { id: 'glow', name: 'Szépség / Rutin', ic: 'glow' },
+      { id: 'travel', name: 'Utazás', ic: 'travel' }
+    ];
+
+    return '' +
+      '<div class="grid g4 mb-4">' +
+        '<div class="card"><div class="eyebrow">Nyitott feladatok</div><div class="kpi mt-2">' + openT + '</div></div>' +
+        '<div class="card"><div class="eyebrow">Mai teendők</div><div class="kpi mt-2">' + todayT + '</div></div>' +
+        '<div class="card"><div class="eyebrow">Tanulási idő (hónap)</div><div class="kpi mt-2">' + fmtDur(mStudy) + '</div></div>' +
+        '<div class="card"><div class="eyebrow">Mai szokások</div><div class="kpi mt-2">' + habToday + '/' + state.habits.length + '</div></div>' +
+      '</div>' +
+      '<div class="card mb-4"><div class="flex gap-2 wrap">' +
+        '<input class="input" id="ovQuick" style="flex:1;min-width:210px" placeholder="Gyors bevitel: pl. kedden másfél óra matek, vagy új feladat..." onkeydown="if(event.key===\'Enter\') ovQuickGo()">' +
+        '<button class="btn btn-primary" onclick="ovQuickGo()">+ Hozzáadás</button>' +
+      '</div></div>' +
+      '<div class="card hero mb-4">' +
+        '<div class="hero-clock" id="heroClock">' + clockStr + '</div>' +
+        '<div class="hero-greet">' + greetLine + '</div>' +
+      '</div>' +
+      '<div class="tile-grid">' + tiles.map(function(t) {
+        return '<div class="card tile" onclick="navigate(\'' + t.id + '\')"><div class="tile-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[t.ic] + '</svg></div><div class="sm" style="font-weight:500">' + t.name + '</div></div>';
+      }).join('') + '</div>';
+  }
+  window.ovQuickGo = function() {
+    var el = document.getElementById('ovQuick'); if (!el || !el.value.trim()) return;
+    var txt = el.value.trim(), p = parseHuStudy(txt);
+    if (p) {
+      var sid = p.subjectName ? findOrCreateSubject(p.subjectName) : '';
+      state.studyLogs.unshift({ id: uid('sl'), date: p.date, subjectId: sid, minutes: p.minutes, note: p.note });
+      save('Tanulás rögzítve: ' + fmtDur(p.minutes));
+    } else {
+      state.tasks.unshift({ id: uid('tk'), title: txt, listId: '', due: TODAY, done: false });
+      save('Feladat hozzáadva');
+    }
+    renderSidebar(); render();
+  };
+
+  function viewToday() {
+    var dow = (new Date().getDay() + 6) % 7;
+    var tTasks = state.tasks.filter(function(t) { return t.due === TODAY; });
+    var tEvs = state.events.filter(function(e) { return e.date === TODAY; });
+    var tBlocks = state.timeBlocks.filter(function(b) { return b.day === dow; }).sort(function(a, b) { return a.start - b.start; });
+    return '<div class="view-head"><div><h1 class="page-title">Ma</h1><p class="page-sub tnum">' + TODAY + '</p></div></div>' +
+      '<div class="grid g2 mb-4">' +
+        '<div class="card"><div class="card-head"><h3 class="card-title">Mai feladatok</h3></div>' +
+          '<div class="flex gap-2 mb-3"><input class="input" id="tdTaskIn" placeholder="Új mai feladat..." onkeydown="if(event.key===\'Enter\') addTodayTask()"><button class="btn btn-primary btn-sm" onclick="addTodayTask()">+</button></div>' +
+          '<div class="col gap-1">' + (tTasks.length ? tTasks.map(function(t) {
+            return '<div class="row' + (t.done ? ' done' : '') + '"><button class="check' + (t.done ? ' on' : '') + '" onclick="toggleTask(\'' + t.id + '\')">' + (t.done ? '✓' : '') + '</button><span class="row-title">' + esc(t.title) + '</span><button class="del" onclick="delTask(\'' + t.id + '\')">✕</button></div>';
+          }).join('') : '<div class="empty">Nincs mai feladat.</div>') + '</div></div>' +
+        '<div class="card"><div class="card-head"><h3 class="card-title">Mai események</h3></div>' +
+          '<div class="flex gap-2 mb-3"><input class="input" id="tdEvIn" placeholder="Új mai esemény..." onkeydown="if(event.key===\'Enter\') addTodayEv()"><button class="btn btn-primary btn-sm" onclick="addTodayEv()">+</button></div>' +
+          '<div class="col gap-1">' + (tEvs.length ? tEvs.map(function(e) {
+            return '<div class="row"><span class="dot" style="background:var(--accent)"></span><span class="row-title">' + esc(e.title) + '</span><button class="del" onclick="delEvent(\'' + e.id + '\')">✕</button></div>';
+          }).join('') : '<div class="empty">Nincs mai esemény.</div>') + '</div></div>' +
+      '</div>' +
+      '<div class="grid g2">' +
+        '<div class="card"><div class="card-head"><h3 class="card-title">Mai időblokkok</h3><button class="btn btn-sm" onclick="navigate(\'blocks\')">Kezelés</button></div>' +
+          (tBlocks.length ? '<div class="col gap-1">' + tBlocks.map(function(b) {
+            return '<div class="row" style="border-left:3px solid ' + b.color + '"><span class="xs tnum muted">' + b.start + ':00–' + b.end + ':00</span><span class="row-title">' + esc(b.title) + '</span></div>';
+          }).join('') + '</div>' : '<div class="empty">Nincs mai időblokk.</div>') + '</div>' +
+        '<div class="card"><div class="card-head"><h3 class="card-title">Napi jegyzet</h3></div><textarea class="textarea" placeholder="Írd le a mai gondolataidat..." onchange="state.dailyNotes[\'' + TODAY + '\']=this.value;save(\'Mentve\')">' + esc(state.dailyNotes[TODAY] || '') + '</textarea></div>' +
+      '</div>';
+  }
+  window.addTodayTask = function() {
+    var el = document.getElementById('tdTaskIn'); if (!el || !el.value.trim()) return;
+    state.tasks.unshift({ id: uid('tk'), title: el.value.trim(), listId: '', due: TODAY, done: false });
+    save('Mentve'); renderSidebar(); render();
+  };
+  window.addTodayEv = function() {
+    var el = document.getElementById('tdEvIn'); if (!el || !el.value.trim()) return;
+    state.events.push({ id: uid('ev'), date: TODAY, title: el.value.trim(), note: '' });
+    save('Mentve'); render();
+  };
+  window.toggleTask = function(id) {
+    state.tasks.forEach(function(t) { if (t.id === id) t.done = !t.done; });
+    save(); renderSidebar(); render();
+  };
+  window.delTask = function(id) {
+    state.tasks = state.tasks.filter(function(t) { return t.id !== id; });
+    save(); renderSidebar(); render();
+  };
+  window.delEvent = function(id) {
+    state.events = state.events.filter(function(e) { return e.id !== id; });
+    save(); render();
+  };
+
+  function viewTasks() {
+    var uncat = state.tasks.filter(function(t) { return !t.listId; });
+    return '<div class="view-head"><div><h1 class="page-title">Feladatok</h1><p class="page-sub">Űrítsd ki a fejed — Top 3 és saját listák.</p></div>' +
+      '<button class="btn btn-primary" onclick="openNewList()">+ Új lista</button></div>' +
+      '<div class="card mb-4"><div class="card-head"><h3 class="card-title">Top 3 prioritás</h3></div><div class="col gap-2">' + [0,1,2].map(function(i) {
+        return '<div class="row' + (state.top3Done[i] ? ' done' : '') + '"><button class="check' + (state.top3Done[i] ? ' on' : '') + '" onclick="state.top3Done[' + i + ']=!state.top3Done[' + i + '];save();render()">' + (state.top3Done[i] ? '✓' : '') + '</button><input class="row-title" style="padding:2px 4px" placeholder="' + (i+1) + '. legfontosabb dolog..." value="' + esc(state.top3[i] || '') + '" onchange="state.top3[' + i + ']=this.value;save()"></div>';
+      }).join('') + '</div></div>' +
+      '<div class="card mb-4"><div class="flex gap-2 wrap"><input class="input" id="tkIn" style="flex:1;min-width:180px" placeholder="Új feladat..." onkeydown="if(event.key===\'Enter\') addTask()"><select class="select" id="tkList" style="width:auto;min-width:140px"><option value="">Általános</option>' + state.lists.map(function(l) { return '<option value="' + l.id + '">' + esc(l.name) + '</option>'; }).join('') + '</select><button class="btn btn-primary" onclick="addTask()">+ Feladat</button></div></div>' +
+      '<div class="grid g3">' +
+        '<div class="card"><div class="card-head"><h3 class="card-title">Általános</h3><span class="xs muted tnum">' + uncat.length + '</span></div><div class="col gap-1">' +
+          (uncat.length ? uncat.map(taskRowHtml).join('') : '<div class="empty">Üres</div>') + '</div></div>' +
+        state.lists.map(function(l) {
+          var items = state.tasks.filter(function(t) { return t.listId === l.id; });
+          return '<div class="card"><div class="card-head"><h3 class="card-title">' + esc(l.name) + '</h3><button class="del" onclick="delList(\'' + l.id + '\')">✕</button></div><div class="col gap-1">' +
+            (items.length ? items.map(taskRowHtml).join('') : '<div class="empty">Üres lista</div>') + '</div></div>';
+        }).join('') +
+      '</div>';
+  }
+  function taskRowHtml(t) {
+    return '<div class="row' + (t.done ? ' done' : '') + '"><button class="check' + (t.done ? ' on' : '') + '" onclick="toggleTask(\'' + t.id + '\')">' + (t.done ? '✓' : '') + '</button><span class="row-title">' + esc(t.title) + '</span><button class="del" onclick="delTask(\'' + t.id + '\')">✕</button></div>';
+  }
+  window.addTask = function() {
+    var el = document.getElementById('tkIn'); if (!el || !el.value.trim()) return;
+    state.tasks.unshift({ id: uid('tk'), title: el.value.trim(), listId: document.getElementById('tkList').value, due: TODAY, done: false });
+    save('Mentve'); renderSidebar(); render();
+  };
+  window.openNewList = function() {
+    openModal('<div class="card-head"><h3 class="card-title">Új lista</h3><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="fg"><label class="fl">Lista neve</label><input class="input" id="nlName" placeholder="pl. Otthon, Vásárlás, Suli..." onkeydown="if(event.key===\'Enter\') saveNewList()"></div><button class="btn btn-primary" style="width:100%" onclick="saveNewList()">Létrehozás</button>');
+  };
+  window.saveNewList = function() {
+    var v = (document.getElementById('nlName').value || '').trim(); if (!v) return;
+    state.lists.push({ id: uid('lst'), name: v });
+    save('Lista létrehozva'); closeModal(); render();
+  };
+  window.delList = function(id) {
+    state.lists = state.lists.filter(function(l) { return l.id !== id; });
+    state.tasks.forEach(function(t) { if (t.listId === id) t.listId = ''; });
+    save(); render();
+  };
+
+  function viewWeek() {
+    var now = new Date(), dow = (now.getDay() + 6) % 7;
+    var mon = shiftISO(TODAY, -dow + weekOffset * 7);
+    var sun = shiftISO(mon, 6);
+    var wTasks = 0, wEvs = 0;
+    var cols = '';
+    for (var i = 0; i < 7; i++) {
+      var ds = shiftISO(mon, i);
+      var ts = state.tasks.filter(function(t) { return t.due === ds; });
+      var es = state.events.filter(function(e) { return e.date === ds; });
+      wTasks += ts.length; wEvs += es.length;
+      cols += '<div class="card" style="padding:12px' + (ds === TODAY ? ';border-color:var(--accent)' : '') + '">' +
+        '<div class="flex jc-b ai-c mb-2"><span class="xs" style="font-weight:700;color:var(--accent)">' + DAYS[i] + '</span><span class="xs muted tnum">' + ds.slice(5) + '</span></div>' +
+        '<div class="col gap-1 mb-2">' +
+          ts.map(function(t) { return '<div class="row' + (t.done ? ' done' : '') + '" style="padding:5px"><button class="check' + (t.done ? ' on' : '') + '" style="width:16px;height:16px" onclick="toggleTask(\'' + t.id + '\')">' + (t.done ? '✓' : '') + '</button><span class="row-title xs">' + esc(t.title) + '</span></div>'; }).join('') +
+          es.map(function(e) { return '<div class="cal-chip">' + esc(e.title) + '</div>'; }).join('') +
+        '</div>' +
+        '<input class="input xs" style="padding:5px 7px" placeholder="+ feladat..." onkeydown="if(event.key===\'Enter\'&&this.value.trim()){state.tasks.push({id:uid(\'tk\'),title:this.value.trim(),listId:\'\',due:\'' + ds + '\',done:false});save();renderSidebar();render();}">' +
+      '</div>';
+    }
+    return '<div class="view-head"><div><h1 class="page-title">Hét</h1><p class="page-sub tnum">' + mon + ' — ' + sun + '</p></div>' +
+      '<div class="flex gap-2"><button class="icon-btn" onclick="weekOffset--;render()">‹</button><button class="btn" onclick="weekOffset=0;render()">Ma</button><button class="icon-btn" onclick="weekOffset++;render()">›</button></div></div>' +
+      '<div class="grid g2 mb-4"><div class="card"><div class="eyebrow">Heti feladatok</div><div class="kpi mt-2">' + wTasks + '</div></div><div class="card"><div class="eyebrow">Heti események</div><div class="kpi mt-2">' + wEvs + '</div></div></div>' +
+      '<div class="grid g7 mb-4">' + cols + '</div>' +
+      '<div class="card"><div class="card-head"><h3 class="card-title">Heti reflexió</h3></div><textarea class="textarea" placeholder="Hogy sikerült ez a hét?" onchange="state.weekNotes[\'' + mon + '\']=this.value;save(\'Mentve\')">' + esc(state.weekNotes[mon] || '') + '</textarea></div>';
+  }
+
+  function viewMonth() {
+    var first = new Date(calY, calM, 1), startDow = (first.getDay() + 6) % 7;
+    var dim = new Date(calY, calM + 1, 0).getDate(), pref = calY + '-' + String(calM + 1).padStart(2, '0') + '-';
+    var cells = '';
+    for (var i = 0; i < startDow; i++) cells += '<div class="cal-cell other"></div>';
+    for (var d = 1; d <= dim; d++) {
+      var ds = pref + String(d).padStart(2, '0');
+      var evs = state.events.filter(function(e) { return e.date === ds; });
+      cells += '<div class="cal-cell' + (ds === TODAY ? ' today' : '') + '" onclick="openDayModal(\'' + ds + '\')"><span class="cal-num">' + d + '</span>' + evs.slice(0, 3).map(function(e) { return '<div class="cal-chip">' + esc(e.title) + '</div>'; }).join('') + '</div>';
+    }
+    return '<div class="view-head"><div><h1 class="page-title">Hónap</h1><p class="page-sub">' + calY + '. ' + MONTHS[calM] + '</p></div>' +
+      '<div class="flex gap-2"><button class="icon-btn" onclick="calM--;if(calM<0){calM=11;calY--;}render()">‹</button><button class="btn" onclick="calY=CUR_YEAR;calM=new Date().getMonth();render()">Ma</button><button class="icon-btn" onclick="calM++;if(calM>11){calM=0;calY++;}render()">›</button></div></div>' +
+      '<div class="card cal-scroll mb-4"><div class="cal-grid">' + DAYS_S.map(function(x) { return '<div class="cal-head">' + x + '</div>'; }).join('') + cells + '</div></div>' +
+      '<div class="card"><div class="card-head"><h3 class="card-title">Születésnapok / Különleges dátumok</h3></div>' +
+        '<div class="flex gap-2 wrap mb-3"><input class="input" id="spDate" type="date" style="width:auto"><input class="input" id="spTitle" style="flex:1;min-width:160px" placeholder="Név vagy alkalom..."><button class="btn btn-primary btn-sm" onclick="addSpecial()">+ Hozzáadás</button></div>' +
+        '<div class="flex wrap gap-2">' + (state.specialDates.length ? state.specialDates.map(function(s) {
+          return '<span class="pill">' + esc(s.date) + ' · ' + esc(s.title) + ' <button onclick="state.specialDates=state.specialDates.filter(function(x){return x.id!==\'' + s.id + '\'});save();render()" style="margin-left:4px;opacity:0.7">✕</button></span>';
+        }).join('') : '<div class="empty">Még nincs felvett dátum.</div>') + '</div></div>';
+  }
+  window.addSpecial = function() {
+    var d = document.getElementById('spDate').value, t = document.getElementById('spTitle').value.trim();
+    if (!d || !t) return;
+    state.specialDates.push({ id: uid('sp'), date: d, title: t });
+    save('Mentve'); render();
+  };
+  window.openDayModal = function(ds) {
+    var evs = state.events.filter(function(e) { return e.date === ds; });
+    openModal('<div class="card-head"><h3 class="card-title tnum">' + ds + '</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>' +
+      '<div class="col gap-1 mb-3">' + (evs.length ? evs.map(function(e) {
+        return '<div class="row"><span class="row-title">' + esc(e.title) + '</span><button class="del" onclick="delEvent(\'' + e.id + '\');openDayModal(\'' + ds + '\')">✕</button></div>';
+      }).join('') : '<div class="empty">Nincs esemény ezen a napon.</div>') + '</div>' +
+      '<div class="fg"><label class="fl">Új esemény</label><input class="input" id="dmEv" placeholder="Esemény neve..." onkeydown="if(event.key===\'Enter\') saveDayEv(\'' + ds + '\')"></div>' +
+      '<button class="btn btn-primary" style="width:100%" onclick="saveDayEv(\'' + ds + '\')">+ Hozzáadás</button>');
+  };
+  window.saveDayEv = function(ds) {
+    var v = (document.getElementById('dmEv').value || '').trim(); if (!v) return;
+    state.events.push({ id: uid('ev'), date: ds, title: v, note: '' });
+    save('Mentve'); openDayModal(ds); render();
+  };
+
+  function viewBlocks() {
+    var rows = '';
+    for (var h = 6; h <= 22; h++) {
+      var list = state.timeBlocks.filter(function(b) { return b.start <= h && b.end > h; });
+      rows += '<div class="row"><span class="xs muted tnum" style="width:46px">' + String(h).padStart(2, '0') + ':00</span><div class="row-title flex wrap gap-1">' +
+        list.map(function(b) {
+          return '<span class="pill" style="border-color:' + b.color + '">' + DAYS_S[b.day] + ' · ' + esc(b.title) + ' <button onclick="state.timeBlocks=state.timeBlocks.filter(function(x){return x.id!==\'' + b.id + '\'});save();render()" style="margin-left:4px;opacity:0.7">✕</button></span>';
+        }).join('') + '</div></div>';
+    }
+    return '<div class="view-head"><div><h1 class="page-title">Időblokkok</h1><p class="page-sub">Napi ritmus 06:00–22:00 között.</p></div></div>' +
+      '<div class="card mb-4"><div class="grid g4"><select class="select" id="blDay">' + DAYS.map(function(d, i) { return '<option value="' + i + '">' + d + '</option>'; }).join('') + '</select>' +
+        '<div class="flex gap-1"><input class="input" type="number" id="blS" min="6" max="22" value="9" placeholder="Tól"><input class="input" type="number" id="blE" min="7" max="23" value="11" placeholder="Ig"></div>' +
+        '<input class="input" id="blTitle" placeholder="Blokk neve..."><div class="flex gap-1"><input class="input" type="color" id="blCol" value="#dfa9c4" style="width:46px;padding:3px"><button class="btn btn-primary" style="flex:1" onclick="addBlock()">+ Hozzáadás</button></div></div></div>' +
+      '<div class="card col gap-1">' + rows + '</div>';
+  }
+  window.addBlock = function() {
+    var title = document.getElementById('blTitle').value.trim(); if (!title) return;
+    var s = Number(document.getElementById('blS').value) || 9, e = Number(document.getElementById('blE').value) || (s + 1);
+    state.timeBlocks.push({ id: uid('tb'), day: Number(document.getElementById('blDay').value), start: s, end: Math.max(s + 1, e), title: title, color: document.getElementById('blCol').value });
+    save('Mentve'); render();
+  };
+
+  function viewAgenda() {
+    var list = state.events.slice().sort(function(a, b) { return a.date.localeCompare(b.date); });
+    if (agendaFilter === 'upcoming') list = list.filter(function(e) { return e.date >= TODAY; });
+    return '<div class="view-head"><div><h1 class="page-title">Napirend</h1><p class="page-sub">Időrendi eseménylista.</p></div>' +
+      '<div class="flex gap-2"><button class="pill' + (agendaFilter === 'all' ? ' active' : '') + '" onclick="agendaFilter=\'all\';render()">Összes</button><button class="pill' + (agendaFilter === 'upcoming' ? ' active' : '') + '" onclick="agendaFilter=\'upcoming\';render()">Közelgő</button></div></div>' +
+      '<div class="card mb-4"><div class="flex gap-2 wrap"><input class="input" type="date" id="agD" value="' + TODAY + '" style="width:auto"><input class="input" id="agT" style="flex:1;min-width:180px" placeholder="Új esemény..." onkeydown="if(event.key===\'Enter\') addAg()"><button class="btn btn-primary" onclick="addAg()">+ Hozzáadás</button></div></div>' +
+      '<div class="card col gap-1">' + (list.length ? list.map(function(e) {
+        return '<div class="row"><span class="xs muted tnum" style="width:86px">' + e.date + '</span><span class="row-title">' + esc(e.title) + '</span><button class="del" onclick="delEvent(\'' + e.id + '\')">✕</button></div>';
+      }).join('') : '<div class="empty">Nincs felvett esemény.</div>') + '</div>';
+  }
+  window.addAg = function() {
+    var t = document.getElementById('agT').value.trim(); if (!t) return;
+    state.events.push({ id: uid('ev'), date: document.getElementById('agD').value || TODAY, title: t, note: '' });
+    save('Mentve'); render();
+  };
+
+  function viewStudyTimer() {
+    var todayLogs = state.studyLogs.filter(function(l) { return l.date === TODAY; });
+    var todayMin = todayLogs.reduce(function(s, l) { return s + l.minutes; }, 0);
+    var sub = getSub(stSubId);
+    var tot = (stMode === 'pomodoro' ? (stPhase === 'focus' ? stFocusMin : stShortMin) : stCustomMin) * 60;
+    var c = 2 * Math.PI * 106;
+    var off = stMode === 'stopwatch' ? c * 0.2 : c * (1 - stRemain / Math.max(1, tot));
+    return '<div class="view-head"><div><h1 class="page-title">Tanulási időzítő</h1><p class="page-sub">Pomodoro, visszaszámláló és stopper.</p></div><button class="btn" onclick="navigate(\'studyCal\')">Tanulási naptár →</button></div>' +
+      '<div class="grid g3"><div class="card" style="grid-column:span 2">' +
+        '<div class="flex jc-c wrap gap-2 mb-3">' +
+          '<button class="pill' + (stMode === 'pomodoro' ? ' active' : '') + '" onclick="stMode=\'pomodoro\';stPhase=\'focus\';stReset()">Pomodoro</button>' +
+          '<button class="pill' + (stMode === 'countdown' ? ' active' : '') + '" onclick="stMode=\'countdown\';stReset()">Visszaszámláló</button>' +
+          '<button class="pill' + (stMode === 'stopwatch' ? ' active' : '') + '" onclick="stMode=\'stopwatch\';stReset()">Stopper</button>' +
+        '</div>' +
+        (stMode === 'pomodoro' ? '<div class="flex jc-c wrap gap-1 mb-2">' + [[25,5],[50,10],[45,15],[90,20]].map(function(p) {
+          return '<button class="pill btn-sm' + (stFocusMin === p[0] ? ' active' : '') + '" onclick="stFocusMin=' + p[0] + ';stShortMin=' + p[1] + ';stPhase=\'focus\';stReset()">' + p[0] + '/' + p[1] + '</button>';
+        }).join('') + '</div>' : (stMode === 'countdown' ? '<div class="flex jc-c wrap gap-1 mb-2"><input class="input" type="number" min="1" max="300" value="' + stCustomMin + '" style="width:90px;text-align:center" onchange="stCustomMin=Math.max(1,Number(this.value)||45);stReset()"><span class="xs muted ai-c flex">perc</span></div>' : '')) +
+        '<div class="ring-wrap"><svg width="248" height="248" viewBox="0 0 248 248"><circle cx="124" cy="124" r="106" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/><circle id="stRing" cx="124" cy="124" r="106" fill="none" stroke="' + (sub ? sub.color : 'var(--accent)') + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '" transform="rotate(-90 124 124)"/></svg><div class="ring-center"><div class="eyebrow mb-2">' + esc(sub ? sub.name : (stMode === 'pomodoro' ? (stPhase === 'focus' ? 'Fókusz' : 'Szünet') : 'Tanulás')) + '</div><div class="timer-num" id="stReadout">' + fmtSec(stMode === 'stopwatch' ? stElapsed : stRemain) + '</div></div></div>' +
+        '<div class="flex jc-c wrap gap-2 mb-4"><button class="btn btn-primary" onclick="stToggle()">' + (stRunning ? 'Szünet' : 'Indítás') + '</button><button class="btn" onclick="stReset()">Nullázás</button><button class="btn" onclick="stLog()">Mentés a naptárba</button></div>' +
+        '<div class="grid g2">' +
+          '<div><div class="fl">Tantárgy (opcionális)</div><div class="flex gap-1 mb-2"><input class="input" id="stNewSub" placeholder="Új tantárgy..." onkeydown="if(event.key===\'Enter\') addStSub()"><button class="btn btn-sm" onclick="addStSub()">+</button></div><div class="flex wrap gap-1"><button class="pill btn-sm' + (!stSubId ? ' active' : '') + '" onclick="stSubId=\'\';render()">Nincs</button>' + state.studySubjects.map(function(s) {
+            return '<button class="pill btn-sm' + (stSubId === s.id ? ' active' : '') + '" onclick="stSubId=\'' + s.id + '\';render()"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '</button>';
+          }).join('') + '</div></div>' +
+          '<div><div class="fl">Háttérzaj & megjegyzés</div><div class="flex wrap gap-1 mb-2">' + [['none','Ki'],['rain','Eső'],['white','Fehér zaj'],['brown','Mély moraj']].map(function(n) {
+            return '<button class="pill btn-sm' + (stNoise === n[0] ? ' active' : '') + '" onclick="setNoise(\'' + n[0] + '\')">' + n[1] + '</button>';
+          }).join('') + '</div><input type="range" min="0" max="1" step="0.05" value="' + stVol + '" oninput="setNoiseVol(this.value)" style="width:100%;margin-bottom:8px"><input class="input" placeholder="Jegyzet (opcionális)..." value="' + esc(stNote) + '" onchange="stNote=this.value"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="col gap-3"><div class="card"><div class="eyebrow">Mai tanulás</div><div class="kpi mt-2">' + fmtDur(todayMin) + '</div><div class="progress-track mt-2"><div class="progress-fill" style="width:' + Math.min(100, Math.round(todayMin / Math.max(1, state.settings.dailyStudyGoal) * 100)) + '%"></div></div></div>' +
+      '<div class="card"><div class="card-head"><h3 class="card-title">Mai alkalmak</h3></div><div class="col gap-1">' + (todayLogs.length ? todayLogs.map(function(l) {
+        var s = getSub(l.subjectId);
+        return '<div class="row"><span class="dot" style="background:' + (s ? s.color : 'var(--accent)') + '"></span><span class="row-title">' + esc(s ? s.name : 'Tanulás') + ' · ' + fmtDur(l.minutes) + '</span><button class="del" onclick="delStudyLog(\'' + l.id + '\')">✕</button></div>';
+      }).join('') : '<div class="empty">Még nincs mai alkalom.</div>') + '</div></div></div></div>';
+  }
+  window.addStSub = function() {
+    var el = document.getElementById('stNewSub'); if (!el || !el.value.trim()) return;
+    stSubId = findOrCreateSubject(el.value.trim());
+    save('Tantárgy hozzáadva'); render();
+  };
+  window.delStudyLog = function(id) {
+    state.studyLogs = state.studyLogs.filter(function(l) { return l.id !== id; });
+    save(); render();
+  };
+
+  function viewStudyCal() {
+    var pref = scY + '-' + String(scM + 1).padStart(2, '0') + '-';
+    var first = new Date(scY, scM, 1), startDow = (first.getDay() + 6) % 7;
+    var dim = new Date(scY, scM + 1, 0).getDate();
+    var mLogs = state.studyLogs.filter(function(l) { return l.date.indexOf(pref) === 0; });
+    var totMin = mLogs.reduce(function(s, l) { return s + l.minutes; }, 0);
+    var byDay = {}, bySub = {};
+    mLogs.forEach(function(l) {
+      if (!byDay[l.date]) byDay[l.date] = [];
+      byDay[l.date].push(l);
+      var k = l.subjectId || '__none';
+      bySub[k] = (bySub[k] || 0) + l.minutes;
+    });
+    var actDays = Object.keys(byDay).length;
+    var avgMin = actDays ? Math.round(totMin / actDays) : 0;
+
+    // Longest streak in month
+    var best = 0, cur = 0;
+    for (var sd = 1; sd <= dim; sd++) {
+      var sds = pref + String(sd).padStart(2, '0');
+      if (byDay[sds]) { cur++; if (cur > best) best = cur; } else cur = 0;
+    }
+
+    var cells = '';
+    for (var i = 0; i < startDow; i++) cells += '<div class="cal-cell other"></div>';
+    for (var d = 1; d <= dim; d++) {
+      var ds = pref + String(d).padStart(2, '0'), arr = byDay[ds] || [];
+      var sum = arr.reduce(function(s, x) { return s + x.minutes; }, 0);
+      var op = sum ? Math.min(0.32, 0.08 + (sum / Math.max(1, state.settings.dailyStudyGoal)) * 0.24) : 0;
+      cells += '<div class="cal-cell' + (ds === TODAY ? ' today' : '') + '" style="' + (op ? 'background:rgba(223,169,196,' + op.toFixed(2) + ')' : '') + '" onclick="openStudyDay(\'' + ds + '\')">' +
+        '<div class="flex jc-b ai-c"><span class="cal-num">' + d + '</span>' + (sum ? '<span class="xs tnum" style="font-weight:700">' + fmtDur(sum) + '</span>' : '') + '</div>' +
+        '<div class="flex wrap gap-1" style="margin-top:4px">' + arr.slice(0, 4).map(function(l) {
+          var s = getSub(l.subjectId);
+          return '<span class="dot" style="background:' + (s ? s.color : 'var(--accent)') + '"></span>';
+        }).join('') + '</div></div>';
+    }
+
+    // Donut SVG
+    var r = 46, circ = 2 * Math.PI * r, off = 0;
+    var slices = Object.keys(bySub).map(function(sid) {
+      var m = bySub[sid], s = sid === '__none' ? { name: 'Általános', color: '#c5d0e2' } : (getSub(sid) || { name: 'Általános', color: '#c5d0e2' });
+      var len = totMin ? (m / totMin) * circ : 0;
+      var svg = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="14" stroke-dasharray="' + len + ' ' + circ + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 60 60)"/>';
+      off += len;
+      return { svg: svg, name: s.name, color: s.color, m: m };
+    });
+
+    // Bar chart
+    var maxB = Math.max(60, state.settings.dailyStudyGoal);
+    Object.keys(byDay).forEach(function(k) { var s = byDay[k].reduce(function(a, b) { return a + b.minutes; }, 0); if (s > maxB) maxB = s; });
+    var bars = '';
+    for (var bd = 1; bd <= dim; bd++) {
+      var bds = pref + String(bd).padStart(2, '0');
+      var bsum = (byDay[bds] || []).reduce(function(a, b) { return a + b.minutes; }, 0);
+      bars += '<div class="bar-col" title="' + bds + ': ' + fmtDur(bsum) + '"><div class="bar-fill" style="height:' + Math.round(bsum / maxB * 100) + '%;opacity:' + (bsum ? 1 : 0.14) + '"></div><span style="font-size:0.56rem;color:var(--text-muted)">' + bd + '</span></div>';
+    }
+
+    return '<div class="view-head"><div><h1 class="page-title">Tanulási naptár</h1><p class="page-sub">' + scY + '. ' + MONTHS[scM] + '</p></div>' +
+      '<div class="flex gap-2"><button class="icon-btn" onclick="scM--;if(scM<0){scM=11;scY--;}render()">‹</button><button class="btn" onclick="scY=CUR_YEAR;scM=new Date().getMonth();render()">Ma</button><button class="icon-btn" onclick="scM++;if(scM>11){scM=0;scY++;}render()">›</button></div></div>' +
+      '<div class="card mb-4"><div class="eyebrow mb-2">Okos magyar gyorsbevitel</div><div class="flex gap-2 wrap"><input class="input" id="scSmartIn" style="flex:1;min-width:220px" placeholder="pl. kedden másfél óra matek, ma fél óra, 1:30 angol" oninput="scPreview()" onkeydown="if(event.key===\'Enter\') scSmartSave()"><button class="btn btn-primary" onclick="scSmartSave()">+ Rögzítés</button></div><div class="xs mt-2" id="scPrev" style="color:var(--accent);min-height:15px"></div></div>' +
+      '<div class="grid g4 mb-4">' +
+        '<div class="card"><div class="eyebrow">Havi összesen</div><div class="kpi mt-2">' + fmtDur(totMin) + '</div></div>' +
+        '<div class="card"><div class="eyebrow">Tanult napok</div><div class="kpi mt-2">' + actDays + '</div></div>' +
+        '<div class="card"><div class="eyebrow">Napi átlag</div><div class="kpi mt-2">' + fmtDur(avgMin) + '</div></div>' +
+        '<div class="card"><div class="eyebrow">Leghosszabb sorozat</div><div class="kpi mt-2">' + best + '</div></div>' +
+      '</div>' +
+      '<div class="card cal-scroll mb-4"><div class="cal-grid">' + DAYS_S.map(function(x) { return '<div class="cal-head">' + x + '</div>'; }).join('') + cells + '</div></div>' +
+      '<div class="grid g2 mb-4">' +
+        '<div class="card flex ai-c gap-4 wrap"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"/>' + slices.map(function(x) { return x.svg; }).join('') + '</svg><div class="col gap-1">' + (slices.length ? slices.map(function(x) { return '<div class="xs flex ai-c gap-2"><span class="dot" style="background:' + x.color + '"></span>' + esc(x.name) + ': ' + fmtDur(x.m) + '</div>'; }).join('') : '<div class="empty">Még nincs havi adat.</div>') + '</div></div>' +
+        '<div class="card"><div class="eyebrow">Napi percek</div><div class="bar-chart">' + bars + '</div></div>' +
+      '</div>' +
+      '<div class="card"><div class="card-head"><h3 class="card-title">Saját tantárgyak</h3></div><div class="flex gap-2 wrap mb-3"><input class="input" id="scNewSub" style="flex:1;min-width:160px" placeholder="Új tantárgy neve..." onkeydown="if(event.key===\'Enter\') addScSub()"><button class="btn btn-primary btn-sm" onclick="addScSub()">+ Hozzáadás</button></div><div class="flex wrap gap-2">' +
+        (state.studySubjects.length ? state.studySubjects.map(function(s) {
+          return '<span class="pill"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + ' <button onclick="state.studySubjects=state.studySubjects.filter(function(x){return x.id!==\'' + s.id + '\'});save();render()" style="margin-left:4px;opacity:0.7">✕</button></span>';
+        }).join('') : '<div class="empty">Még nincs tantárgyad. A gyorsbevitel automatikusan is létrehozza őket!</div>') + '</div></div>';
+  }
+  window.addScSub = function() {
+    var el = document.getElementById('scNewSub'); if (!el || !el.value.trim()) return;
+    findOrCreateSubject(el.value.trim()); save('Mentve'); render();
+  };
+  window.scPreview = function() {
+    var el = document.getElementById('scSmartIn'), pv = document.getElementById('scPrev');
+    if (!el || !pv) return;
+    var p = parseHuStudy(el.value);
+    pv.textContent = p ? 'Felismerve: ' + p.date + ' · ' + fmtDur(p.minutes) + (p.subjectName ? ' · ' + p.subjectName : '') : '';
+  };
+  window.scSmartSave = function() {
+    var el = document.getElementById('scSmartIn'); if (!el) return;
+    var p = parseHuStudy(el.value);
+    if (!p) { toast('Adj meg időtartamot (pl. kedden másfél óra matek)'); return; }
+    var sid = p.subjectName ? findOrCreateSubject(p.subjectName) : '';
+    state.studyLogs.unshift({ id: uid('sl'), date: p.date, subjectId: sid, minutes: p.minutes, note: p.note });
+    save('Mentve: ' + fmtDur(p.minutes)); render();
+  };
+  window.openStudyDay = function(ds) {
+    var arr = state.studyLogs.filter(function(l) { return l.date === ds; });
+    openModal('<div class="card-head"><h3 class="card-title tnum">' + ds + '</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>' +
+      '<div class="col gap-1 mb-3">' + (arr.length ? arr.map(function(l) {
+        var s = getSub(l.subjectId);
+        return '<div class="row"><span class="dot" style="background:' + (s ? s.color : 'var(--accent)') + '"></span><div class="row-title"><div>' + esc(s ? s.name : 'Tanulás') + ' · ' + fmtDur(l.minutes) + '</div><div class="xs muted">' + esc(l.note || '') + '</div></div><button class="del" onclick="delStudyLog(\'' + l.id + '\');openStudyDay(\'' + ds + '\')">✕</button></div>';
+      }).join('') : '<div class="empty">Nincs bejegyzés ezen a napon.</div>') + '</div>' +
+      '<div class="fg"><label class="fl">Időtartam és tantárgy (pl. másfél óra matek, 45p)</label><input class="input" id="sdIn" placeholder="pl. 1:30, fél óra töri" onkeydown="if(event.key===\'Enter\') saveStudyDay(\'' + ds + '\')"></div>' +
+      '<button class="btn btn-primary" style="width:100%" onclick="saveStudyDay(\'' + ds + '\')">+ Hozzáadás</button>');
+  };
+  window.saveStudyDay = function(ds) {
+    var p = parseHuStudy(document.getElementById('sdIn').value);
+    if (!p) { toast('Adj meg időtartamot!'); return; }
+    var sid = p.subjectName ? findOrCreateSubject(p.subjectName) : '';
+    state.studyLogs.unshift({ id: uid('sl'), date: ds, subjectId: sid, minutes: p.minutes, note: p.note });
+    save('Mentve'); openStudyDay(ds); render();
+  };
+
+  function viewHabits() {
+    var now = new Date(), dow = (now.getDay() + 6) % 7, mon = shiftISO(TODAY, -dow);
+    var rings = state.habits.slice(0, 4).map(function(h, idx) {
+      var r = 54 - idx * 11, c = 2 * Math.PI * r, done = 0;
+      for (var i = 0; i < 7; i++) if (h.checks && h.checks[shiftISO(mon, i)]) done++;
+      var pct = Math.min(1, done / Math.max(1, h.target || 7));
+      return '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"/><circle cx="66" cy="66" r="' + r + '" fill="none" stroke="' + h.color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - pct)) + '" transform="rotate(-90 66 66)"/>';
+    }).join('');
+    return '<div class="view-head"><div><h1 class="page-title">Szokások</h1><p class="page-sub">Heti követő és kör alakú haladásgyűrűk.</p></div></div>' +
+      '<div class="card mb-4"><div class="flex gap-2 wrap"><input class="input" id="hbName" style="flex:1;min-width:180px" placeholder="Új szokás neve..." onkeydown="if(event.key===\'Enter\') addHabit()"><input class="input" type="color" id="hbCol" value="#dfa9c4" style="width:46px;padding:3px"><button class="btn btn-primary" onclick="addHabit()">+ Új szokás</button></div></div>' +
+      (state.habits.length ? '<div class="card flex ai-c gap-4 wrap mb-4"><svg width="132" height="132" viewBox="0 0 132 132">' + rings + '</svg><div class="col gap-1">' + state.habits.slice(0, 4).map(function(h) {
+        return '<div class="xs flex ai-c gap-2"><span class="dot" style="background:' + h.color + '"></span>' + esc(h.name) + '</div>';
+      }).join('') + '</div></div>' +
+      '<div class="card col gap-3">' + state.habits.map(function(h, hi) {
+        var wk = 0;
+        var btns = DAYS_S.map(function(dn, i) {
+          var ds = shiftISO(mon, i), on = h.checks && h.checks[ds];
+          if (on) wk++;
+          return '<button class="h-day' + (on ? ' on' : '') + '" onclick="toggleHab(' + hi + ',\'' + ds + '\')">' + dn + '</button>';
+        }).join('');
+        return '<div class="flex jc-b ai-c wrap gap-2" style="padding-bottom:10px;border-bottom:1px solid var(--border)"><div><div class="sm" style="font-weight:500"><span class="dot" style="background:' + h.color + ';margin-right:6px"></span>' + esc(h.name) + '</div><div class="xs muted">Heti: ' + wk + '/7</div></div><div class="flex ai-c gap-1">' + btns + '<button class="del" onclick="state.habits.splice(' + hi + ',1);save();render()">✕</button></div></div>';
+      }).join('') + '</div>' : '<div class="card empty">Még nincs egyetlen szokásod sem. Adj hozzá egyet felül!</div>');
+  }
+  window.addHabit = function() {
+    var el = document.getElementById('hbName'); if (!el || !el.value.trim()) return;
+    state.habits.push({ id: uid('h'), name: el.value.trim(), color: document.getElementById('hbCol').value, target: 7, checks: {} });
+    save('Mentve'); render();
+  };
+  window.toggleHab = function(hi, ds) {
+    var h = state.habits[hi]; if (!h.checks) h.checks = {};
+    h.checks[ds] = !h.checks[ds]; save(); render();
+  };
+
+  function viewChallenge() {
+    if (!state.challenge) {
+      return '<div class="view-head"><div><h1 class="page-title">Kihívás</h1><p class="page-sub">Hozz létre saját többnapos kihívást.</p></div></div>' +
+        '<div class="card"><div class="fg"><label class="fl">Kihívás neve</label><input class="input" id="chName" placeholder="pl. 30 napos rutin"></div>' +
+        '<div class="grid g2"><div class="fg"><label class="fl">Időtartam (nap)</label><input class="input" type="number" id="chDays" min="3" max="100" value="30"></div><div class="fg"><label class="fl">Kezdő dátum</label><input class="input" type="date" id="chStart" value="' + TODAY + '"></div></div>' +
+        '<button class="btn btn-primary" onclick="createCh()">+ Kihívás létrehozása</button></div>';
+    }
+    var ch = state.challenge, done = ch.doneDays.length, pct = Math.round(done / Math.max(1, ch.days) * 100);
+    return '<div class="view-head"><div><h1 class="page-title">' + esc(ch.name) + '</h1><p class="page-sub">' + ch.days + ' napos kihívás · ' + pct + '%</p></div><button class="btn btn-danger btn-sm" onclick="state.challenge=null;save();render()">Törlés</button></div>' +
+      '<div class="card mb-4"><div class="card-head"><h3 class="card-title">Napi lista</h3></div><div class="flex gap-2 mb-3"><input class="input" id="chItem" placeholder="Napi feladat hozzáadása..." onkeydown="if(event.key===\'Enter\') addChItem()"><button class="btn btn-primary btn-sm" onclick="addChItem()">+</button></div>' +
+      '<div class="col gap-1">' + (ch.items.length ? ch.items.map(function(it, i) {
+        return '<div class="row' + (it.done ? ' done' : '') + '"><button class="check' + (it.done ? ' on' : '') + '" onclick="state.challenge.items[' + i + '].done=!state.challenge.items[' + i + '].done;save();render()">' + (it.done ? '✓' : '') + '</button><span class="row-title">' + esc(it.text) + '</span><button class="del" onclick="state.challenge.items.splice(' + i + ',1);save();render()">✕</button></div>';
+      }).join('') : '<div class="empty">Még nincs napi feladat.</div>') + '</div></div>' +
+      '<div class="card"><div class="card-head"><h3 class="card-title">Napok</h3></div><div class="stamp-grid">' + Array.from({ length: ch.days }, function(_, i) {
+        var n = i + 1, on = ch.doneDays.indexOf(n) !== -1;
+        return '<button class="stamp' + (on ? ' on' : '') + '" onclick="toggleChDay(' + n + ')">' + n + '</button>';
+      }).join('') + '</div></div>';
+  }
+  window.createCh = function() {
+    var name = document.getElementById('chName').value.trim(); if (!name) return;
+    state.challenge = { name: name, days: Math.max(3, Number(document.getElementById('chDays').value) || 30), start: document.getElementById('chStart').value || TODAY, items: [], doneDays: [] };
+    save('Mentve'); render();
+  };
+  window.addChItem = function() {
+    var el = document.getElementById('chItem'); if (!el || !el.value.trim()) return;
+    state.challenge.items.push({ id: uid('ci'), text: el.value.trim(), done: false });
+    save(); render();
+  };
+  window.toggleChDay = function(n) {
+    var i = state.challenge.doneDays.indexOf(n);
+    if (i === -1) state.challenge.doneDays.push(n); else state.challenge.doneDays.splice(i, 1);
+    save(); render();
+  };
+
+  function viewGoals() {
+    return '<div class="view-head"><div><h1 class="page-title">' + CUR_YEAR + '-es célok</h1><p class="page-sub">Tűzz ki saját célokat és kövesd a haladásukat.</p></div></div>' +
+      '<div class="card mb-4"><div class="flex gap-2 wrap"><input class="input" id="glTitle" style="flex:1;min-width:180px" placeholder="Új cél neve..." onkeydown="if(event.key===\'Enter\') addGoal()"><input class="input" id="glCat" style="width:160px" placeholder="Kategória (opcionális)"><button class="btn btn-primary" onclick="addGoal()">+ Hozzáadás</button></div></div>' +
+      (state.goals.length ? '<div class="grid g2">' + state.goals.map(function(g, gi) {
+        return '<div class="card"><div class="card-head"><div><div class="eyebrow">' + esc(g.cat || 'Cél') + '</div><h3 class="card-title">' + esc(g.title) + '</h3></div><button class="del" onclick="state.goals.splice(' + gi + ',1);save();render()">✕</button></div>' +
+          '<div class="flex jc-b xs muted mb-2"><span>Haladás</span><span class="tnum">' + g.progress + '%</span></div><input type="range" min="0" max="100" value="' + g.progress + '" style="width:100%;margin-bottom:10px" oninput="state.goals[' + gi + '].progress=Number(this.value);save();render()">' +
+          '<textarea class="textarea" style="min-height:60px" placeholder="Jegyzet, mérföldkövek..." onchange="state.goals[' + gi + '].note=this.value;save()">' + esc(g.note || '') + '</textarea></div>';
+      }).join('') + '</div>' : '<div class="card empty">Még nincs felvett cél. Adj hozzá egyet felül!</div>');
+  }
+  window.addGoal = function() {
+    var t = document.getElementById('glTitle').value.trim(); if (!t) return;
+    state.goals.push({ id: uid('g'), title: t, cat: document.getElementById('glCat').value.trim(), progress: 0, note: '', milestones: [] });
+    save('Mentve'); render();
+  };
+
+  function viewPixels() {
+    var studyByDay = {};
+    state.studyLogs.forEach(function(l) { studyByDay[l.date] = (studyByDay[l.date] || 0) + l.minutes; });
+    var head = '<div class="px-head"></div>' + MONTHS_S.map(function(m) { return '<div class="px-head">' + m + '</div>'; }).join('');
+    var rows = '';
+    for (var day = 1; day <= 31; day++) {
+      rows += '<div class="px-d">' + day + '</div>';
+      for (var m = 0; m < 12; m++) {
+        var dim = new Date(pxY, m + 1, 0).getDate();
+        if (day > dim) { rows += '<div class="px-cell inv"></div>'; continue; }
+        var ds = pxY + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+        var st = '', ti = ds;
+        if (pxTab === 'mood') {
+          var ent = state.pixels[ds];
+          if (ent && ent.moodId) {
+            var mo = state.moods.filter(function(x) { return x.id === ent.moodId; })[0];
+            if (mo) { st = 'background:' + mo.color; ti = ds + ': ' + mo.label + (ent.note ? ' — ' + ent.note : ''); }
+          }
+        } else {
+          var mins = studyByDay[ds] || 0;
+          if (mins > 0) {
+            var op = Math.min(0.95, 0.24 + (mins / Math.max(1, state.settings.dailyStudyGoal)) * 0.7);
+            st = 'background:rgba(223,169,196,' + op.toFixed(2) + ')';
+            ti = ds + ': ' + fmtDur(mins);
+          }
+        }
+        var fn = pxTab === 'mood' ? 'openPxModal(\'' + ds + '\')' : 'openStudyDay(\'' + ds + '\')';
+        rows += '<div class="px-cell' + (ds === TODAY ? ' today' : '') + '" style="' + st + '" title="' + esc(ti) + '" onclick="' + fn + '"></div>';
+      }
+    }
+    var counts = {};
+    Object.keys(state.pixels).forEach(function(d) {
+      if (d.indexOf(pxY + '-') === 0 && state.pixels[d].moodId) counts[state.pixels[d].moodId] = (counts[state.pixels[d].moodId] || 0) + 1;
+    });
+    return '<div class="view-head"><div><h1 class="page-title">Pixelnapló</h1><p class="page-sub">' + pxY + '</p></div>' +
+      '<div class="flex gap-2 wrap"><button class="icon-btn" onclick="pxY--;render()">‹</button><button class="icon-btn" onclick="pxY++;render()">›</button>' +
+      '<button class="pill' + (pxTab === 'mood' ? ' active' : '') + '" onclick="pxTab=\'mood\';render()">Hangulatnapló</button>' +
+      '<button class="pill' + (pxTab === 'study' ? ' active' : '') + '" onclick="pxTab=\'study\';render()">Tanulási hőtérkép</button></div></div>' +
+      (pxTab === 'mood' ? '<div class="flex wrap gap-2 mb-3">' + state.moods.map(function(m) {
+        return '<span class="pill"><span class="dot" style="background:' + m.color + '"></span>' + esc(m.label) + ' <span class="muted tnum">' + (counts[m.id] || 0) + '</span></span>';
+      }).join('') + '</div>' : '<div class="xs sec mb-3">A Tanulási naptár bejegyzései automatikusan színezik a napokat.</div>') +
+      '<div class="card px-wrap"><div class="px-grid">' + head + rows + '</div></div>';
+  }
+  window.openPxModal = function(ds) {
+    var ent = state.pixels[ds] || { moodId: '', note: '' };
+    openModal('<div class="card-head"><h3 class="card-title tnum">' + ds + '</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>' +
+      '<div class="fg"><label class="fl">Hangulat</label><div class="flex wrap gap-2">' + state.moods.map(function(m) {
+        return '<button class="pill' + (ent.moodId === m.id ? ' active' : '') + '" onclick="this.parentElement.querySelectorAll(\'.pill\').forEach(function(x){x.classList.remove(\'active\')});this.classList.add(\'active\');document.getElementById(\'pxMid\').value=\'' + m.id + '\'"><span class="dot" style="background:' + m.color + '"></span>' + esc(m.label) + '</button>';
+      }).join('') + '</div><input type="hidden" id="pxMid" value="' + esc(ent.moodId || '') + '"></div>' +
+      '<div class="fg"><label class="fl">Napi jegyzet</label><textarea class="textarea" id="pxNote">' + esc(ent.note || '') + '</textarea></div>' +
+      '<button class="btn btn-primary" style="width:100%" onclick="state.pixels[\'' + ds + '\']={moodId:document.getElementById(\'pxMid\').value,note:document.getElementById(\'pxNote\').value.trim()};save(\'Mentve\');closeModal();render()">Mentés</button>');
+  };
+
+  function viewBody() {
+    var b = state.body[bodyDate] || { bed: '', wake: '', steps: 0, water: 0, energy: 0 };
+    var stepPct = Math.min(100, Math.round((Number(b.steps) || 0) / Math.max(1, state.settings.dailyStepGoal) * 100));
+    var c = 2 * Math.PI * 44;
+    return '<div class="view-head"><div><h1 class="page-title">Test & Egészség</h1><p class="page-sub">Napi alvás, lépések, víz és energiaszint.</p></div><input class="input" type="date" style="width:auto" value="' + bodyDate + '" onchange="bodyDate=this.value;render()"></div>' +
+      '<div class="grid g4">' +
+        '<div class="card"><div class="eyebrow mb-2">Alvás</div><div class="fg"><label class="fl">Lefekvés</label><input class="input" type="time" value="' + esc(b.bed || '') + '" onchange="updBody(\'bed\',this.value)"></div><div class="fg"><label class="fl">Ébredés</label><input class="input" type="time" value="' + esc(b.wake || '') + '" onchange="updBody(\'wake\',this.value)"></div></div>' +
+        '<div class="card flex col ai-c"><div class="eyebrow mb-2">Lépések</div><svg width="106" height="106" viewBox="0 0 106 106"><circle cx="53" cy="53" r="44" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle cx="53" cy="53" r="44" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - stepPct / 100)) + '" transform="rotate(-90 53 53)"/><text x="53" y="58" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="600">' + (b.steps || 0) + '</text></svg><input class="input mt-2" type="number" min="0" value="' + (b.steps || 0) + '" onchange="updBody(\'steps\',Number(this.value)||0)"></div>' +
+        '<div class="card flex col ai-c jc-c"><div class="eyebrow mb-2">Víz (' + (b.water || 0) + '/' + state.settings.dailyWaterGoal + ' pohár)</div><div class="flex gap-2 mt-2"><button class="btn" onclick="updBody(\'water\',Math.max(0,(Number((state.body[bodyDate]||{}).water)||0)-1))">−</button><button class="btn btn-primary" onclick="updBody(\'water\',(Number((state.body[bodyDate]||{}).water)||0)+1)">+</button></div></div>' +
+        '<div class="card"><div class="eyebrow mb-2">Energia (1–10)</div><div class="kpi mb-2">' + (b.energy || 0) + '</div><input type="range" min="0" max="10" value="' + (b.energy || 0) + '" style="width:100%" oninput="updBody(\'energy\',Number(this.value))"></div>' +
+      '</div>';
+  }
+  window.updBody = function(k, v) {
+    if (!state.body[bodyDate]) state.body[bodyDate] = { bed: '', wake: '', steps: 0, water: 0, energy: 0 };
+    state.body[bodyDate][k] = v; save(); render();
+  };
+
+  function viewWorkouts() {
+    return '<div class="view-head"><div><h1 class="page-title">Edzések</h1><p class="page-sub">Beépített stopper és edzésnapló.</p></div></div>' +
+      '<div class="card mb-4 flex jc-b ai-c wrap gap-3"><div><div class="eyebrow">Edzés stopper</div><div class="serif tnum" id="woDisp" style="font-size:2.5rem">' + fmtSec(woSec) + '</div></div><div class="flex gap-2"><button class="btn btn-primary" onclick="woStart()">Indítás</button><button class="btn" onclick="woPause()">Szünet</button><button class="btn" onclick="woReset()">Nullázás</button></div></div>' +
+      '<div class="card mb-4"><div class="flex gap-2 wrap"><input class="input" id="woName" style="flex:1;min-width:160px" placeholder="Edzés neve (pl. Felsőtest)"><input class="input" id="woMin" type="number" min="1" style="width:100px" placeholder="Perc"><input class="input" id="woNote" style="flex:1;min-width:160px" placeholder="Gyakorlatok, súlyok..."><button class="btn btn-primary" onclick="addWorkout()">+ Mentés</button></div></div>' +
+      '<div class="card col gap-1">' + (state.workouts.length ? state.workouts.map(function(w, i) {
+        return '<div class="row"><span class="xs muted tnum" style="width:86px">' + w.date + '</span><div class="row-title"><div>' + esc(w.name) + ' · ' + w.minutes + 'p</div><div class="xs muted">' + esc(w.note || '') + '</div></div><button class="del" onclick="state.workouts.splice(' + i + ',1);save();render()">✕</button></div>';
+      }).join('') : '<div class="empty">Még nincs rögzített edzés.</div>') + '</div>';
+  }
+  window.woStart = function() { if (woInt) return; woInt = setInterval(function() { woSec++; var el = document.getElementById('woDisp'); if (el) el.textContent = fmtSec(woSec); }, 1000); };
+  window.woPause = function() { clearInterval(woInt); woInt = null; };
+  window.woReset = function() { woPause(); woSec = 0; var el = document.getElementById('woDisp'); if (el) el.textContent = '00:00'; };
+  window.addWorkout = function() {
+    var n = document.getElementById('woName').value.trim(); if (!n) return;
+    var m = Number(document.getElementById('woMin').value) || Math.max(1, Math.round(woSec / 60));
+    state.workouts.unshift({ id: uid('wo'), date: TODAY, name: n, minutes: m, note: document.getElementById('woNote').value.trim() });
+    woReset(); save('Edzés mentve'); render();
+  };
+
+  function viewGlow() {
+    return '<div class="view-head"><div><h1 class="page-title">Szépség / Rutin</h1><p class="page-sub">Heti önápolási rutin lépések.</p></div></div>' +
+      '<div class="card mb-4"><div class="flex gap-2 wrap"><input class="input" id="rtName" style="flex:1;min-width:180px" placeholder="Új rutin lépés..." onkeydown="if(event.key===\'Enter\') addRoutine()"><button class="btn btn-primary" onclick="addRoutine()">+ Hozzáadás</button></div></div>' +
+      (state.routines.length ? '<div class="card col gap-3">' + state.routines.map(function(rt, ri) {
+        return '<div class="flex jc-b ai-c wrap gap-2" style="padding-bottom:10px;border-bottom:1px solid var(--border)"><span class="sm">' + esc(rt.name) + '</span><div class="flex ai-c gap-1">' +
+          DAYS_S.map(function(dn, di) { return '<button class="h-day' + (rt.days[di] ? ' on' : '') + '" onclick="state.routines[' + ri + '].days[' + di + ']=!state.routines[' + ri + '].days[' + di + '];save();render()">' + dn + '</button>'; }).join('') +
+          '<button class="del" onclick="state.routines.splice(' + ri + ',1);save();render()">✕</button></div></div>';
+      }).join('') + '</div>' : '<div class="card empty">Még nincs felvett rutin lépés.</div>');
+  }
+  window.addRoutine = function() {
+    var el = document.getElementById('rtName'); if (!el || !el.value.trim()) return;
+    state.routines.push({ id: uid('rt'), name: el.value.trim(), days: [false,false,false,false,false,false,false] });
+    save('Mentve'); render();
+  };
+
+  function viewTravel() {
+    return '<div class="view-head"><div><h1 class="page-title">Utazás</h1><p class="page-sub">Úti célok, csomaglista és jegyzetek.</p></div></div>' +
+      '<div class="card mb-4"><div class="grid g4"><input class="input" id="trDest" placeholder="Úti cél..."><input class="input" type="date" id="trStart"><input class="input" type="date" id="trEnd"><button class="btn btn-primary" onclick="addTrip()">+ Új utazás</button></div></div>' +
+      (state.trips.length ? '<div class="grid g2">' + state.trips.map(function(tr, ti) {
+        var diff = tr.start ? Math.ceil((new Date(tr.start) - new Date(TODAY)) / 86400000) : null;
+        return '<div class="card"><div class="card-head"><div><h3 class="card-title">' + esc(tr.dest) + '</h3><div class="xs muted tnum">' + esc(tr.start || '') + (tr.end ? ' — ' + esc(tr.end) : '') + (diff !== null && diff >= 0 ? ' · ' + diff + ' nap múlva' : '') + '</div></div><button class="del" onclick="state.trips.splice(' + ti + ',1);save();render()">✕</button></div>' +
+          '<div class="fg"><label class="fl">Csomaglista</label><div class="flex gap-1 mb-2"><input class="input xs" id="pk_' + ti + '" placeholder="+ tétel..." onkeydown="if(event.key===\'Enter\') addPack(' + ti + ')"><button class="btn btn-sm" onclick="addPack(' + ti + ')">+</button></div>' +
+          '<div class="col gap-1">' + (tr.pack || []).map(function(pk, pi) {
+            return '<div class="row' + (pk.done ? ' done' : '') + '" style="padding:5px"><button class="check' + (pk.done ? ' on' : '') + '" style="width:16px;height:16px" onclick="state.trips[' + ti + '].pack[' + pi + '].done=!state.trips[' + ti + '].pack[' + pi + '].done;save();render()">' + (pk.done ? '✓' : '') + '</button><span class="row-title xs">' + esc(pk.text) + '</span></div>';
+          }).join('') + '</div></div>' +
+          '<textarea class="textarea" style="min-height:60px" placeholder="Útiterv, költségvetés, jegyzetek..." onchange="state.trips[' + ti + '].notes=this.value;save()">' + esc(tr.notes || '') + '</textarea></div>';
+      }).join('') + '</div>' : '<div class="card empty">Még nincs tervezett utazás.</div>');
+  }
+  window.addTrip = function() {
+    var d = document.getElementById('trDest').value.trim(); if (!d) return;
+    state.trips.push({ id: uid('tr'), dest: d, start: document.getElementById('trStart').value, end: document.getElementById('trEnd').value, pack: [], notes: '' });
+    save('Mentve'); render();
+  };
+  window.addPack = function(ti) {
+    var el = document.getElementById('pk_' + ti); if (!el || !el.value.trim()) return;
+    state.trips[ti].pack.push({ id: uid('pk'), text: el.value.trim(), done: false });
+    save(); render();
+  };
+
+  function viewSettings() {
+    return '<div class="view-head"><div><h1 class="page-title">Beállítások</h1><p class="page-sub">Témák, célok és offline PWA adatkezelés.</p></div></div>' +
+      '<div class="card mb-4"><div class="card-head"><h3 class="card-title">Profil & napi célok</h3></div><div class="grid g4">' +
+        '<div class="fg"><label class="fl">Név (üresen hagyható)</label><input class="input" value="' + esc(state.settings.name) + '" placeholder="Megszólítás..." onchange="state.settings.name=this.value;save(\'Mentve\')"></div>' +
+        '<div class="fg"><label class="fl">Napi tanulási cél (perc)</label><input class="input" type="number" value="' + state.settings.dailyStudyGoal + '" onchange="state.settings.dailyStudyGoal=Math.max(15,Number(this.value)||120);save(\'Mentve\')"></div>' +
+        '<div class="fg"><label class="fl">Napi víz cél (pohár)</label><input class="input" type="number" value="' + state.settings.dailyWaterGoal + '" onchange="state.settings.dailyWaterGoal=Math.max(1,Number(this.value)||8);save(\'Mentve\')"></div>' +
+        '<div class="fg"><label class="fl">Napi lépés cél</label><input class="input" type="number" value="' + state.settings.dailyStepGoal + '" onchange="state.settings.dailyStepGoal=Math.max(500,Number(this.value)||8000);save(\'Mentve\')"></div>' +
+      '</div></div>' +
+      '<div class="card mb-4"><div class="card-head"><h3 class="card-title">Téma / Stílus</h3></div><div class="theme-grid">' + THEMES.map(function(t) {
+        return '<button class="theme-card' + (state.settings.theme === t.id ? ' active' : '') + '" onclick="state.settings.theme=\'' + t.id + '\';applyTheme();save(\'Téma: ' + t.name + '\');render()"><div class="theme-sw" style="background:' + t.bg + '"></div><div class="theme-lbl">' + t.name + '</div></button>';
+      }).join('') + '</div></div>' +
+      '<div class="card"><div class="card-head"><h3 class="card-title">Adatkezelés & Mentés</h3></div>' +
+        '<div class="flex wrap gap-2 mb-3">' +
+          '<button class="btn btn-primary" onclick="exportJson()">Exportálás (JSON mentés)</button>' +
+          '<label class="btn" style="cursor:pointer">Importálás (JSON visszatöltés)<input type="file" accept=".json,application/json" style="display:none" onchange="importJson(event)"></label>' +
+          '<button class="btn btn-danger" onclick="confirmWipe()">Minden adat törlése</button>' +
+        '</div>' +
+        '<div class="xs muted">Offline PWA kész · Helyi kulcs: <code>' + STORAGE_KEY + '</code> · Kompatibilis a <code>manifest.json</code> és <code>icon.png</code> fájlokkal.</div>' +
+      '</div>';
+  }
+  window.exportJson = function() {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tervezom_mentes_' + TODAY + '.json'; a.click();
+    toast('JSON mentés letöltve');
+  };
+  window.importJson = function(e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var parsed = JSON.parse(String(r.result || '{}'));
+        state = Object.assign(emptyState(), parsed, { settings: Object.assign(emptyState().settings, parsed.settings || {}) });
+        applyTheme(); save('Adatok visszatöltve!'); renderSidebar(); render();
+      } catch (err) { toast('Hibás JSON fájl'); }
+    };
+    r.readAsText(f);
+  };
+  window.confirmWipe = function() {
+    openModal('<div class="card-head"><h3 class="card-title">Minden adat törlése</h3><button class="icon-btn" onclick="closeModal()">✕</button></div><p class="sm sec mb-4">Biztosan törlöd az összes adatot? Minden lista, naptár és napló teljesen üresre áll vissza.</p><div class="flex gap-2" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Mégsem</button><button class="btn btn-danger" onclick="state=emptyState();applyTheme();save(\'Minden adat törölve\');closeModal();renderSidebar();render()">Törlés</button></div>');
+  };
+
+  /* =========================================================================
+     RENDER & SAFE INIT
+  ========================================================================= */
+  function render() {
+    var root = document.getElementById('viewRoot');
+    if (!root) return;
+    var map = {
+      overview: viewOverview, today: viewToday, tasks: viewTasks, week: viewWeek,
+      month: viewMonth, blocks: viewBlocks, agenda: viewAgenda, studyTimer: viewStudyTimer,
+      studyCal: viewStudyCal, habits: viewHabits, challenge: viewChallenge, goals: viewGoals,
+      pixels: viewPixels, body: viewBody, workouts: viewWorkouts, glow: viewGlow,
+      travel: viewTravel, settings: viewSettings
+    };
+    root.innerHTML = (map[currentView] || viewOverview)();
+  }
+
+  try {
+    applyTheme();
+    renderSidebar();
+    render();
+    updateMini();
+    setInterval(function() {
+      var el = document.getElementById('heroClock');
+      if (el) {
+        var n = new Date();
+        el.textContent = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+      }
+    }, 15000);
+  } catch (err) {
+    var vr = document.getElementById('viewRoot');
+    if (vr) vr.innerHTML = '<div class="card"><h3>Indítási hiba</h3><p class="sm sec mt-2">' + esc(err && err.message ? err.message : err) + '</p></div>';
+  }
+})();
+</script>
+</body>
+</html>
